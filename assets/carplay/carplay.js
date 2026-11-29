@@ -17,7 +17,7 @@
   const details = $$('[data-detail]', dialog);
   const tabs = $$('[data-tab]', dialog);
   const tiles = $$('.cp-mode');
-  let opener = null;
+  let opener = null, engaged = false;   // engaged: a mode has been opened at least once
 
   function show(mode) {
     details.forEach(d => { d.hidden = d.dataset.detail !== mode; });
@@ -27,6 +27,7 @@
   }
   function open(mode, trigger) {
     opener = trigger || null;
+    engaged = true;
     show(mode);
     if (dialog.open) return;
     if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
@@ -78,7 +79,7 @@
   const portrait = stage.clientWidth / Math.max(1, stage.clientHeight) < .8;
   const aspect = portrait ? 720 / 1280 : 960 / 540;
   let geo = null, cur = null, painted = -1, raf = 0, tmo = 0, last = 0;
-  let ready = false, duration = 0, wantTime = 0, greeted = false;
+  let ready = false, duration = 0, wantTime = 0, greetTimer = 0;
   // Scroll position is the only source of truth for the video time. A seek counts as done only
   // when 'seeked' confirms it: WebKit reports the *requested* time in currentTime immediately,
   // so comparing against currentTime can declare a lost seek "in sync" and freeze a stale frame.
@@ -140,14 +141,21 @@
     screen.style.opacity = p >= SHRINK[1] ? 1 : 0;   // sits under the opaque orange until it drains
     hint.style.opacity = seg(p, .95, .99);
     select.classList.toggle('is-live', p > .95);
-    if (p >= .99 && !greeted) {   // once per visit: a short highlight shows the modes can be chosen
-      greeted = true;
-      select.classList.add('is-greeting');
-      setTimeout(() => select.classList.remove('is-greeting'), 2200);
-    }
+    // While the home screen is shown and no mode has been opened yet, the three tiles light up
+    // in turn every 3 s, so it is clear they can be chosen.
+    const greetNow = p >= .99 && !engaged;
+    if (greetNow && !greetTimer) { greet(); greetTimer = setInterval(greet, 3000); }
+    else if (!greetNow && greetTimer) { clearInterval(greetTimer); greetTimer = 0; select.classList.remove('is-greeting'); }
   }
 
   // One seek at a time, always towards the latest wanted time; returns true while not yet in sync.
+  function greet() {
+    if (engaged) { clearInterval(greetTimer); greetTimer = 0; select.classList.remove('is-greeting'); return; }
+    select.classList.remove('is-greeting');
+    void select.offsetWidth;   // restart the CSS animation
+    select.classList.add('is-greeting');
+  }
+
   function syncVideo() {
     if (!ready) return false;
     const now = performance.now();
