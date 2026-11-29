@@ -1,0 +1,186 @@
+/* Nürburg Guide · /carplay (experimental, noindex).
+   Builds on styles.css + site-theme.css; only page-specific rules live here.
+   Default = static layout (no JS / reduced motion / Save-Data).
+   html.cp-motion = scroll-controlled intro (set by an inline head script). */
+
+.cp-page{--cp-orange:#eb1e00;--cp-bg:#111;--cp-line:#ffffff1f;--cp-muted:#b4b4b8;--stage-top:var(--header-height,92px);background:var(--cp-bg);color:#f2f2f2}
+.cp-page main{background:var(--cp-bg);min-height:0}
+.cp-page :is(h1,h2,h3){color:#fff}
+
+/* Header: same structure as every content page, charcoal like the GetSpeed page. */
+.cp-page .site-header{background:#111;border-bottom-color:#262626}
+.cp-page .main-nav a{color:#fff}
+.cp-page .main-nav a:hover{background:#ffffff18;color:#fff}
+.cp-page .language-switcher::before{background:#ffffff30}
+.cp-page .language-switcher::after{background:#ffffff12}
+@media(max-width:768px){.cp-page{--stage-top:0px}}
+
+/* ---------- Intro (static default) ---------- */
+.cp-intro{position:relative;background:#000}
+.cp-stage{position:relative}
+.cp-film{position:relative;height:min(76svh,760px);min-height:420px;overflow:hidden;background:#000}
+.cp-poster img,.cp-video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.cp-poster--start,.cp-video,.cp-flood,.cp-scroll-cue{display:none}
+/* Same restrained treatment as the GetSpeed background video: darker on the text side. */
+.cp-film-dim{position:absolute;inset:0;background:linear-gradient(90deg,#000000b3 0%,#00000073 55%,#00000052 100%),linear-gradient(0deg,#00000099 0%,#0000 45%)}
+.cp-copy--intro{position:absolute;left:0;right:0;top:0;height:min(76svh,760px);min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(28px,calc((100vw - 1224px)/2)) clamp(40px,8svh,84px);pointer-events:none}
+.cp-copy--intro h1{max-width:24ch;margin:0;font-size:clamp(34px,4.6vw,62px);font-weight:750;line-height:1.08;letter-spacing:-.02em}
+.cp-lede{max-width:46ch;margin:16px 0 0;font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:#e6e6e6}
+
+.cp-select{display:flex;flex-direction:column;align-items:center;gap:18px;padding:64px 16px 24px;background:var(--cp-bg)}
+.cp-select-hint{display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 18px;border:1px solid #ffffff24;border-radius:999px;background:#ffffff0f;font-size:15.5px;font-weight:650;line-height:1.3;color:#fff}
+.cp-select-hint::before{content:'';flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--cp-orange)}
+
+/* ---------- Scroll-controlled intro ---------- */
+/* styles.css sets overflow-x:hidden on html AND body, which turns body into a scroll
+   container and disables position:sticky. clip hides overflow without that side effect. */
+html.cp-motion,html.cp-motion body{overflow-x:clip}
+/* 280svh of animation + 64svh pinned on the live home screen (ANIM in carplay.js). */
+.cp-motion .cp-intro{height:calc(100svh - var(--stage-top) + 344svh)}
+.cp-motion .cp-stage{position:sticky;top:var(--stage-top);height:calc(100svh - var(--stage-top));overflow:hidden;background:var(--cp-bg)}
+.cp-motion .cp-film{position:absolute;inset:0;height:auto;min-height:0}
+.cp-motion .cp-poster--start,.cp-motion .cp-video,.cp-motion .cp-flood{display:block}
+.cp-motion .cp-poster--still{display:none}
+.cp-motion .cp-video{opacity:0;transition:opacity .35s ease}
+.cp-motion .cp-video.is-ready{opacity:1}
+.cp-motion .cp-copy--intro{height:auto;min-height:0;bottom:0}
+/* Phones: the header scrolls away, so at load the stage bottom sits a header height below the fold, under Safari's floating toolbar. Keep the copy in view. */
+@media(max-width:760px){.cp-motion .cp-copy--intro{padding-bottom:calc(var(--header-height,0px) + env(safe-area-inset-bottom) + 64px)}.cp-motion .cp-scroll-cue{margin-top:20px}}
+.cp-motion .cp-scroll-cue{display:flex;align-items:center;gap:10px;margin:26px 0 0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffffffc0}
+.cp-scroll-cue span{position:relative;width:22px;height:34px;border:2px solid #ffffffa0;border-radius:12px}
+.cp-scroll-cue span::after{content:'';position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:cp-cue 1.8s ease-in-out infinite}
+@keyframes cp-cue{0%,15%{transform:translateY(0);opacity:1}70%{transform:translateY(11px);opacity:0}100%{transform:translateY(0);opacity:0}}
+
+.cp-flood{position:absolute;inset:0;z-index:3;background:var(--cp-orange);opacity:0;pointer-events:none;will-change:clip-path,opacity}
+.cp-flood-logo{position:absolute;left:50%;top:50%;width:32%;max-width:none;height:auto;transform:translate(-50%,-50%);transform-origin:50% 50%;will-change:transform,opacity}
+
+.cp-motion .cp-select{position:absolute;inset:0;z-index:2;justify-content:center;padding:20px;background:transparent;pointer-events:none}
+.cp-motion .cp-select.is-live{pointer-events:auto}
+.cp-motion :is(.cp-screen,.cp-select-hint){opacity:0}
+.cp-motion .cp-select-hint{transition:transform .5s cubic-bezier(.22,1,.36,1);transform:translateY(8px)}
+.cp-motion .cp-select.is-live .cp-select-hint{transform:none}
+
+/* ---------- CarPlay home screen: the genuine CarPlay capture ----------
+   Phones and portrait screens: Standard profile (800×480, 5:3).
+   Screens wider than tall (except phones on their side): Widescreen profile (1920×720, 8:3).
+   The captures have black display corners; the radius follows them. */
+.cp-screen{position:relative;width:min(860px,90vw);aspect-ratio:5/3;border-radius:4.5%/7.5%;overflow:hidden;isolation:isolate;background:#000;box-shadow:0 0 0 1px #ffffff14,0 30px 80px #0009}
+.cp-motion .cp-screen{width:min(860px,90vw,calc((100svh - var(--stage-top) - 96px) * 5 / 3))}
+.cp-screen-shot,.cp-screen-shot img{display:block;width:100%;height:100%;max-width:none}
+.cp-modes{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+/* Tap targets over the three grid buttons (icon + label), measured on the capture.
+   The visible highlight (::before) is a rounded square that follows the icon tile only. */
+.cp-page .cp-mode,.cp-page .cp-mode:hover{position:absolute;top:35%;width:22%;height:39%;padding:0;border-radius:0;background:transparent;cursor:pointer;outline:none}
+.cp-mode::before{content:'';position:absolute;left:50%;top:41%;width:77%;aspect-ratio:1;border-radius:26%;transform:translate(-50%,-50%);background:#0000;box-shadow:0 0 0 0 #0000;transition:background-color .2s ease,box-shadow .2s ease;pointer-events:none}
+.cp-mode--drivers{left:19.35%}.cp-mode--status{left:44.78%}.cp-mode--guidance{left:70.13%}
+@media(orientation:landscape) and (min-height:501px){
+ .cp-screen{width:min(1040px,90vw);aspect-ratio:8/3;border-radius:2%/5.3%}
+ .cp-motion .cp-screen{width:min(1040px,90vw,calc((100svh - var(--stage-top) - 96px) * 8 / 3))}
+ .cp-page .cp-mode,.cp-page .cp-mode:hover{top:40%;width:10.4%;height:27%}
+ .cp-mode::before{top:40.4%;width:68%}
+ .cp-mode--drivers{left:36.6%}.cp-mode--status{left:47.2%}.cp-mode--guidance{left:57.8%}
+}
+.cp-mode:hover::before,.cp-mode.is-active::before{background:#0000001c}
+.cp-mode:focus-visible::before{box-shadow:0 0 0 3px var(--cp-orange)}
+/* First time the home screen goes live: one soft highlight across the three tiles, then nothing. */
+.cp-select.is-greeting .cp-mode::before{animation:cp-greet 1.1s ease-in-out both}
+.cp-select.is-greeting .cp-mode--status::before{animation-delay:.18s}
+.cp-select.is-greeting .cp-mode--guidance::before{animation-delay:.36s}
+@keyframes cp-greet{0%,100%{background:#0000;box-shadow:0 0 0 0 #eb1e0000}45%{background:#00000014;box-shadow:0 0 0 2px #eb1e00b3}}
+.cp-mode-icon{flex:0 0 auto}
+
+@media(max-width:760px){
+ .cp-screen,.cp-motion .cp-screen{width:min(94vw,520px)}
+}
+
+/* ---------- One system (editorial, no cards) ---------- */
+.cp-narrow{max-width:1100px}
+.cp-system{padding:clamp(72px,10vw,128px) 0 clamp(64px,8vw,104px);background:var(--cp-bg)}
+.cp-system h2{max-width:18ch;margin:0 0 clamp(32px,4vw,48px);font-size:clamp(27px,3.3vw,44px)}
+.cp-system-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin:0;padding:0;list-style:none}
+.cp-page .cp-system-item{display:grid;gap:10px;justify-items:start;align-content:start;width:100%;height:100%;padding:24px 0 0;border-top:1px solid var(--cp-line);border-radius:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.cp-system-item .cp-mode-icon{width:44px;height:44px;margin-bottom:6px}
+.cp-system-item strong{font-size:20px;line-height:1.25;color:#fff;text-decoration:underline 1px transparent;text-underline-offset:4px;transition:text-decoration-color .2s ease}
+.cp-system-item>span{font-size:16px;line-height:1.6;color:var(--cp-muted)}
+.cp-page .cp-system-item:hover strong{text-decoration-color:#ffffff80}
+.cp-page .cp-system-item:focus-visible{outline:2px solid #fff;outline-offset:6px}
+
+.cp-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:clamp(56px,7vw,88px) 0 0}
+.cp-note{margin:0;padding-top:18px;border-top:1px solid var(--cp-line);font-size:14.5px;line-height:1.65;color:var(--cp-muted)}
+.cp-note strong{color:#fff}
+.cp-note--availability{display:flex;gap:10px;align-items:baseline}
+.cp-availability-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#ffb020;transform:translateY(-1px)}
+
+@media(max-width:860px){
+ .cp-system-list{grid-template-columns:1fr;gap:0}
+ .cp-page .cp-system-item{grid-template-columns:40px 1fr;column-gap:16px;row-gap:4px;padding:20px 0}
+ .cp-system-item .cp-mode-icon{grid-row:span 2;width:40px;height:40px;margin:2px 0 0}
+ .cp-system-item strong{font-size:18px}
+ .cp-system-item>span{font-size:15px}
+ .cp-notes{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:760px){.cp-page .cp-system .container{padding-inline:18px}}
+
+/* ---------- Mode details dialog ---------- */
+.cp-dialog{width:calc(100% - 32px);max-width:1180px;max-height:calc(100svh - 40px);margin:auto;padding:0;border:0;background:transparent;color:#f2f2f2;overflow:visible}
+.cp-dialog::backdrop{background:#000000b0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cp-dialog-panel{max-height:calc(100svh - 40px);overflow:auto;overscroll-behavior:contain;padding:16px clamp(18px,3vw,32px) 28px;border:1px solid #ffffff1c;border-radius:24px;background:#1b1b1d;box-shadow:0 40px 120px #000b}
+.cp-dialog[open] .cp-dialog-panel{animation:cp-rise .4s cubic-bezier(.22,1,.36,1)}
+.cp-dialog[open]::backdrop{animation:cp-fade .3s ease}
+@keyframes cp-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes cp-fade{from{opacity:0}to{opacity:1}}
+.cp-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cp-dialog-tabs{display:flex;gap:2px;padding:4px;border-radius:999px;background:#ffffff10}
+.cp-page .cp-dialog-tabs button{flex:0 0 auto;min-height:36px;padding:6px 14px;border-radius:999px;background:transparent;color:#ffffffa8;font-size:14px;font-weight:700;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.cp-page .cp-dialog-tabs button:hover{color:#fff;background:#ffffff12}
+.cp-page .cp-dialog-tabs button[aria-current="true"]{color:#fff;background:#ffffff26}
+.cp-page .cp-dialog-tabs button:focus-visible,.cp-page .cp-dialog-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cp-page .cp-dialog-close{position:relative;flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#ffffff14;cursor:pointer}
+.cp-page .cp-dialog-close:hover{background:#ffffff26}
+.cp-dialog-close span::before,.cp-dialog-close span::after{content:'';position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;border-radius:2px;background:#fff;transform:rotate(45deg)}
+.cp-dialog-close span::after{transform:rotate(-45deg)}
+.cp-tab-short{display:none}
+
+.cp-detail{animation:cp-fade .25s ease}
+.cp-detail h3{margin:22px 0 6px;font-size:clamp(26px,3vw,34px);font-weight:750;letter-spacing:-.015em;line-height:1.15}
+.cp-detail-lead{max-width:min(100%,62em);margin:0;font-size:17px;line-height:1.6;color:#dcdce0}
+.cp-shot{margin:24px 0 0}
+.cp-shot img{display:block;width:min(100%,calc((100svh - 96px) * 5 / 3));height:auto;max-width:none;margin-inline:auto;border-radius:4.5%/7.5%;background:#000}
+.cp-shot figcaption{margin-top:8px;font-size:12px;color:#86868b}
+.cp-detail-text{max-width:min(100%,58em);margin:24px 0 0;font-size:15.5px;line-height:1.6;color:#d0d0d4}
+.cp-detail-lead strong{color:#fff;font-weight:700}
+/* Screens wider than tall (not phones on their side): the Widescreen 8:3 captures. */
+@media(orientation:landscape) and (min-height:501px){
+ .cp-shot img{width:100%;border-radius:2%/5.3%}
+}
+
+.cp-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px;margin:22px 0 0;padding:0;list-style:none}
+.cp-points li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.55;color:#d0d0d4}
+.cp-points li::before{content:'';position:absolute;left:1px;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--cp-orange)}
+.cp-detail-note{margin:20px 0 0;font-size:13.5px;line-height:1.55;color:#929297}
+
+@media(max-width:760px){
+ .cp-dialog{width:100%;max-width:none;max-height:94svh;margin:auto 0 0}
+ .cp-dialog-panel{max-height:94svh;padding:12px 16px calc(24px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;border-bottom:0}
+ .cp-dialog[open] .cp-dialog-panel{animation-name:cp-sheet}
+ .cp-detail h3{margin-top:18px}
+ .cp-detail-lead{font-size:16px}
+ .cp-dialog-panel{padding-inline:12px}
+ .cp-detail{padding-inline:4px}
+ .cp-shot{margin-top:20px}
+ .cp-points{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:480px){.cp-tab-long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.cp-tab-short{display:inline}.cp-page .cp-dialog-tabs button{padding:6px 12px;font-size:13px}}
+@keyframes cp-sheet{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+
+@media(prefers-reduced-motion:reduce){
+ .cp-mode::before{transition:none}
+ .cp-dialog[open] .cp-dialog-panel,.cp-dialog[open]::backdrop,.cp-detail{animation:none}
+}
+
+/* Phone landscape: little height, so the display takes nearly all of what is left. */
+@media(orientation:landscape) and (max-height:500px){
+ .cp-motion .cp-screen{width:min(860px,90vw,calc((100svh - var(--stage-top) - 44px) * 5 / 3))}
+ .cp-motion .cp-select{gap:8px;padding:8px}
+ .cp-select-hint{padding:6px 14px;font-size:13.5px}
+}
