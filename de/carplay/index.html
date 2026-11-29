@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://nuerburgguide.de/de/carplay/">
+<link rel="alternate" hreflang="de" href="https://nuerburgguide.de/de/carplay/">
+<link rel="alternate" hreflang="en" href="https://nuerburgguide.de/carplay/">
+<link rel="alternate" hreflang="es" href="https://nuerburgguide.de/es/carplay/">
+<meta name="description" content="Nürburg Guide mit Apple CarPlay: Fahrermodus, Track Status und Streckenführung.">
+<meta name="theme-color" content="#111111">
+<title>CarPlay-Vorschau – Nürburg Guide</title>
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/favicons/favicon-v2-64.png?v=20260915-03">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/favicons/favicon-v2.svg?v=20260915-03">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png?v=20260915-03">
+<link rel="stylesheet" href="/styles.css?v=20261122-01">
+<link rel="stylesheet" href="/site-theme.css?v=20261129-01">
+<link rel="stylesheet" href="/assets/carplay/carplay.css?v=20261129-08">
+<script>
+/* Scroll-driven intro only when motion is welcome; otherwise the static layout stays. */
+(function(){var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,c=navigator.connection,s=c&&c.saveData;if(!r&&!s)document.documentElement.classList.add('cp-motion');})();
+</script>
+<script defer src="/assets/carplay/carplay.js?v=20261129-06"></script>
+<script defer src="/site-theme.js?v=flow-22"></script>
+</head>
+
+<body class="site-redesign cp-page">
+<header class="site-header">
+    <div class="container header-container">
+        <a class="logo" href="/index.html" aria-label="Nürburg Guide Startseite">
+            <img src="/assets/branding/logos/nuerburg-guide-logo-mark-orange-ed2000.svg" alt="Nürburg Guide Logo">
+        </a>
+        <nav class="main-nav" aria-label="Hauptnavigation">
+            <ul>
+                <li><a href="/index.html">Startseite</a></li>
+                <li><a href="/ueber-uns.html">Über uns</a></li>
+                <li><a href="/getspeed.html">Race Taxi buchen</a></li>
+                <li><a href="/de/carplay/" aria-current="page">CarPlay-Vorschau</a></li>
+            </ul>
+        </nav>
+        <nav class="language-switcher" aria-label="Sprache auswählen">
+            <a href="/de/carplay/" aria-current="page" aria-label="Deutsch"><img class="language-flag" src="/assets/branding/flags/flag-de.svg" width="24" height="18" alt="" aria-hidden="true"><span>DE</span></a>
+            <a href="/carplay/" aria-label="English"><img class="language-flag" src="/assets/branding/flags/flag-en.svg" width="24" height="18" alt="" aria-hidden="true"><span>EN</span></a>
+            <a href="/es/carplay/" aria-label="Español"><img class="language-flag" src="/assets/branding/flags/flag-es.svg" width="24" height="18" alt="" aria-hidden="true"><span>ES</span></a>
+        </nav>
+    </div>
+</header>
+
+<!-- Shared icon glyphs (geometry ported from the app's CarPlay mode icons). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <clipPath id="cp-helmet-clip"><path d="M45.9 10.9C42.9 11.3 37.7 12.1 33.9 13.2C30.1 14.3 26.3 16 23.1 17.7C19.9 19.4 16.9 21.7 14.7 23.4C12.6 25.1 11.8 26 10.2 27.9C8.6 29.8 6.8 31.9 5.3 34.7C3.8 37.5 2 42.2 1.1 44.9C0.2 47.5 0.3 48.7 0.1 50.6C-0.1 52.5 -0.2 53.9 0 56.2C0.2 58.5 0.4 61.4 1.2 64.2C2 67 3.8 71 4.9 73.2C6 75.5 6.1 75.6 7.6 77.7C9.1 79.8 8.5 84 13.9 85.7C19.3 87.4 30.6 87.5 40 88C49.4 88.5 60.8 88.8 70 89C79.2 89.2 90.2 89.8 95 89C99.8 88.2 98.2 86.5 99 84C99.8 81.5 99.5 77 99.7 74.3C99.9 71.6 101.8 73.6 99.9 67.6C98 61.6 91.6 44.7 88.4 38.1C85.2 31.5 83.4 31 81 27.9C78.6 24.8 76.4 21.8 73.8 19.5C71.2 17.2 67.9 15.5 65.6 14.3C63.3 13.1 62.2 12.7 60 12.1C57.8 11.5 54.5 11.1 52.1 10.9C49.8 10.7 48.9 10.5 45.9 10.9Z"/></clipPath>
+        <symbol id="cp-glyph-drivers" viewBox="0 0 100 100">
+            <rect x="2" y="2" width="96" height="96" rx="24" fill="#212123"/>
+            <g transform="translate(24.8 24.8) scale(.504)">
+                <g clip-path="url(#cp-helmet-clip)">
+                    <rect x="-5" y="0" width="110" height="100" fill="#fff"/>
+                    <path d="M96 39.5 61 37.5 58.5 40 61 57.5 102 62.5 102 39.5Z" fill="#212123"/>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="cp-glyph-status" viewBox="0 0 100 100">
+            <rect x="2" y="2" width="96" height="96" rx="24" fill="#212123"/>
+            <g transform="translate(25 25) scale(.5)">
+                <rect x="14" y="12" width="7" height="78" rx="3.5" fill="#fff"/>
+                <rect x="21" y="14" width="66" height="48" fill="#fff"/>
+                <g fill="#212123">
+                    <rect x="39.25" y="17.5" width="14.75" height="13.67"/><rect x="68.75" y="17.5" width="14.75" height="13.67"/>
+                    <rect x="24.5" y="31.17" width="14.75" height="13.67"/><rect x="54" y="31.17" width="14.75" height="13.67"/>
+                    <rect x="39.25" y="44.83" width="14.75" height="13.67"/><rect x="68.75" y="44.83" width="14.75" height="13.67"/>
+                </g>
+            </g>
+        </symbol>
+        <symbol id="cp-glyph-guidance" viewBox="0 0 100 100">
+            <rect x="2" y="2" width="96" height="96" rx="24" fill="#212123"/>
+            <g transform="translate(30 25)" fill="#fff">
+                <path fill-rule="evenodd" d="M6 6h7.5a6.5 6.5 0 0 1 13 0H34a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6Zm14-3.2a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4ZM9 20a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm7 1.4h15v3.2H16Zm-7 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm7 1.4h15v3.2H16Z"/>
+            </g>
+        </symbol>
+    </defs>
+</svg>
+
+<main class="cp-main" id="main">
+
+    <!-- Scroll-controlled intro: rear window → interior → CarPlay screen → home screen -->
+    <section class="cp-intro" id="cp-intro" aria-labelledby="cp-title">
+        <div class="cp-stage" id="cp-stage">
+
+            <div class="cp-film" aria-hidden="true">
+                <picture class="cp-poster cp-poster--start">
+                    <source media="(max-aspect-ratio: 4/5)" srcset="/assets/carplay/carplay-intro-start-portrait.jpg">
+                    <img src="/assets/carplay/carplay-intro-start-landscape.jpg" alt="" loading="lazy" decoding="async">
+                </picture>
+                <picture class="cp-poster cp-poster--still">
+                    <source media="(max-aspect-ratio: 4/5)" srcset="/assets/carplay/carplay-intro-still-portrait.jpg">
+                    <img src="/assets/carplay/carplay-intro-still-landscape.jpg" alt="" loading="lazy" decoding="async">
+                </picture>
+                <video class="cp-video" id="cp-video" muted playsinline preload="none" disablepictureinpicture tabindex="-1"
+                       data-landscape="/assets/carplay/carplay-intro-landscape.mp4"
+                       data-portrait="/assets/carplay/carplay-intro-portrait.mp4"></video>
+                <div class="cp-film-dim" id="cp-film-dim"></div>
+            </div>
+
+            <div class="cp-copy cp-copy--intro" id="cp-copy-intro">
+                <h1 id="cp-title">Live-Streckeninfos auf dem Display deines Autos.</h1>
+                <p class="cp-lede" id="cp-lede">Nürburg Guide mit Apple CarPlay bringt den Live-Streckenstatus, Warnungen vor bestätigten Gelb-Sektoren, Meldungen und entspannte Orientierung auf der Strecke direkt in dein Auto.</p>
+                <p class="cp-scroll-cue" id="cp-cue"><span aria-hidden="true"></span>Scrollen und einsteigen</p>
+            </div>
+
+
+            <div class="cp-select" id="cp-select">
+                <h2 class="visually-hidden" id="cp-select-title">Nürburg Guide mit CarPlay</h2>
+                <!-- The genuine CarPlay home screen (Xcode CarPlay Simulator): Widescreen 1920×720 on landscape screens,
+                     Standard 800×480 on phones and portrait screens.
+                     The three buttons sit exactly over the app's three grid icons. -->
+                <div class="cp-screen" id="cp-screen" role="group" aria-labelledby="cp-select-title">
+                    <picture class="cp-screen-shot">
+                        <source media="(orientation: landscape) and (min-height: 501px)" type="image/avif" srcset="/assets/carplay/carplay-ws-menu-1280.avif 1280w, /assets/carplay/carplay-ws-menu-1920.avif 1920w" sizes="1040px" width="1920" height="720">
+                        <source media="(orientation: landscape) and (min-height: 501px)" type="image/jpeg" srcset="/assets/carplay/carplay-ws-menu-1280.jpg 1280w, /assets/carplay/carplay-ws-menu-1920.jpg 1920w" sizes="1040px" width="1920" height="720">
+                        <source type="image/avif" srcset="/assets/carplay/carplay-std-menu-800.avif 800w, /assets/carplay/carplay-std-menu-1280.avif 1280w" sizes="(max-width: 760px) 94vw, 860px" width="1280" height="768">
+                        <img src="/assets/carplay/carplay-std-menu-800.jpg" srcset="/assets/carplay/carplay-std-menu-800.jpg 800w, /assets/carplay/carplay-std-menu-1280.jpg 1280w" sizes="(max-width: 760px) 94vw, 860px" width="1280" height="768" alt="" decoding="async">
+                    </picture>
+                    <ul class="cp-modes">
+                        <li><button class="cp-mode cp-mode--drivers" type="button" data-mode="drivers" aria-haspopup="dialog"><span class="visually-hidden">Fahrermodus</span></button></li>
+                        <li><button class="cp-mode cp-mode--status" type="button" data-mode="status" aria-haspopup="dialog"><span class="visually-hidden">Track Status</span></button></li>
+                        <li><button class="cp-mode cp-mode--guidance" type="button" data-mode="guidance" aria-haspopup="dialog"><span class="visually-hidden">Streckenführung</span></button></li>
+                    </ul>
+                </div>
+                <p class="cp-select-hint" id="cp-select-hint">Wähle einen Modus und entdecke CarPlay.</p>
+            </div>
+
+            <!-- Orange launch frame: takes over from the video and becomes the CarPlay display. -->
+            <div class="cp-flood" id="cp-flood" aria-hidden="true">
+                <img class="cp-flood-logo" id="cp-flood-logo" src="/assets/branding/logos/nuerburg-guide-logo-mark-white.svg" alt="">
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cp-system" aria-labelledby="cp-system-title">
+        <div class="container cp-narrow">
+            <h2 id="cp-system-title">Ein System, drei Modi</h2>
+            <ul class="cp-system-list">
+                <li><button type="button" class="cp-system-item" data-mode="drivers" aria-haspopup="dialog">
+                    <svg class="cp-mode-icon" aria-hidden="true" focusable="false"><use href="#cp-glyph-drivers"/></svg>
+                    <strong>Fahrermodus</strong>
+                    <span>Aktive Warnungen vor bestätigten Gelb-Sektoren und Meldungen direkt aus dem Auto.</span>
+                </button></li>
+                <li><button type="button" class="cp-system-item" data-mode="status" aria-haspopup="dialog">
+                    <svg class="cp-mode-icon" aria-hidden="true" focusable="false"><use href="#cp-glyph-status"/></svg>
+                    <strong>Track Status</strong>
+                    <span>Eine passive Live-Übersicht über die ganze Strecke.</span>
+                </button></li>
+                <li><button type="button" class="cp-system-item" data-mode="guidance" aria-haspopup="dialog">
+                    <svg class="cp-mode-icon" aria-hidden="true" focusable="false"><use href="#cp-glyph-guidance"/></svg>
+                    <strong>Streckenführung</strong>
+                    <span>Entspannte Orientierung und Streckenwissen.</span>
+                </button></li>
+            </ul>
+
+            <div class="cp-notes">
+                <p class="cp-note" id="cp-built"><strong>Für CarPlay gebaut.</strong> Apple gibt für CarPlay sicherheitsorientierte Vorlagen vor. Die iPhone-Oberfläche lässt sich deshalb nicht einfach übernehmen, und Bedienelemente lassen sich nicht frei vergrößern. „Gelb melden“ ist zum Beispiel ein normaler CarPlay-Button statt des großen Bedienelements aus der App.</p>
+                <p class="cp-note cp-note--availability" id="cp-availability"><span class="cp-availability-dot" aria-hidden="true"></span><span><strong>In der Testphase.</strong> Kommt mit dem nächsten Update von Nürburg Guide für das iPhone zu Apple CarPlay. Die vom Coach eingesprochenen Ansagen für die Streckenführung werden noch fertiggestellt.</span></p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Mode details -->
+<dialog class="cp-dialog" id="cp-dialog" aria-labelledby="cp-dialog-heading">
+    <div class="cp-dialog-panel">
+        <div class="cp-dialog-top">
+            <nav class="cp-dialog-tabs" aria-label="CarPlay-Modi">
+                <button type="button" data-tab="drivers"><span class="cp-tab-long">Fahrermodus</span><span class="cp-tab-short" aria-hidden="true">Fahrer</span></button>
+                <button type="button" data-tab="status"><span class="cp-tab-long">Track Status</span><span class="cp-tab-short" aria-hidden="true">Status</span></button>
+                <button type="button" data-tab="guidance"><span class="cp-tab-long">Streckenführung</span><span class="cp-tab-short" aria-hidden="true">Führung</span></button>
+            </nav>
+            <button type="button" class="cp-dialog-close" id="cp-dialog-close" aria-label="Schließen" autofocus><span aria-hidden="true"></span></button>
+        </div>
+        <h2 class="visually-hidden" id="cp-dialog-heading">Details zu den CarPlay-Modi</h2>
+
+        <article class="cp-detail" data-detail="drivers" aria-labelledby="cp-d-drivers" hidden>
+            <h3 id="cp-d-drivers">Fahrermodus</h3>
+            <p class="cp-detail-lead">Der aktive Modus für die Fahrt. Du siehst deine aktuelle Position und bekommst optische oder akustische Warnungen, bevor du einen bestätigten Gelb-Sektor erreichst.</p>
+            <figure class="cp-shot">
+                <picture><source media="(orientation: landscape) and (min-height: 501px)" type="image/avif" srcset="/assets/carplay/carplay-ws-drivers-yellow-1280.avif 1280w, /assets/carplay/carplay-ws-drivers-yellow-1920.avif 1920w" sizes="(min-width: 1260px) 1116px, calc(100vw - 112px)" width="1920" height="720"><source media="(orientation: landscape) and (min-height: 501px)" type="image/jpeg" srcset="/assets/carplay/carplay-ws-drivers-yellow-1280.jpg 1280w, /assets/carplay/carplay-ws-drivers-yellow-1920.jpg 1920w" sizes="(min-width: 1260px) 1116px, calc(100vw - 112px)" width="1920" height="720"><source type="image/avif" srcset="/assets/carplay/carplay-std-drivers-yellow-800.avif 800w, /assets/carplay/carplay-std-drivers-yellow-1280.avif 1280w" sizes="(max-width: 900px) calc(100vw - 24px), 1116px" width="1280" height="768"><img src="/assets/carplay/carplay-std-drivers-yellow-800.jpg" srcset="/assets/carplay/carplay-std-drivers-yellow-800.jpg 800w, /assets/carplay/carplay-std-drivers-yellow-1280.jpg 1280w" sizes="(max-width: 900px) calc(100vw - 24px), 1116px" width="1280" height="768" alt="Fahrermodus in CarPlay: Karte der Nordschleife mit Gelb-Sektoren, daneben ein Bereich mit dem aktuellen Sektor, aktiven Gelb-Meldungen und dem Button „Report Yellow“." loading="lazy" decoding="async"></picture>
+                <figcaption>Testfahrt im Simulator mit Beispieldaten.</figcaption>
+            </figure>
+            <ul class="cp-points">
+                <li>Deine Live-Position und der aktuelle Sektor.</li>
+                <li>Bestätigte Gelb-Sektoren auf der Karte, dazu ein Warnton oder eine gesprochene Warnung, bevor du einen erreichst.</li>
+                <li>„Gelb melden“ direkt aus CarPlay, mit derselben Bestätigungslogik wie auf dem iPhone.</li>
+                <li>Kamera „Fahrzeug folgen“ oder „Streckenübersicht“ und Standard- oder Satellitenkarte, eingestellt in der Nürburg Guide App auf deinem iPhone.</li>
+            </ul>
+            <figure class="cp-shot">
+                <picture><source media="(orientation: landscape) and (min-height: 501px)" type="image/avif" srcset="/assets/carplay/carplay-ws-drivers-alert-1280.avif 1280w, /assets/carplay/carplay-ws-drivers-alert-1920.avif 1920w" sizes="(min-width: 1260px) 1116px, calc(100vw - 112px)" width="1920" height="720"><source media="(orientation: landscape) and (min-height: 501px)" type="image/jpeg" srcset="/assets/carplay/carplay-ws-drivers-alert-1280.jpg 1280w, /assets/carplay/carplay-ws-drivers-alert-1920.jpg 1920w" sizes="(min-width: 1260px) 1116px, calc(100vw - 112px)" width="1920" height="720"><source type="image/avif" srcset="/assets/carplay/carplay-std-drivers-alert-800.avif 800w, /assets/carplay/carplay-std-drivers-alert-1280.avif 1280w" sizes="(max-width: 900px) calc(100vw - 24px), 1116px" width="1280" height="768"><img src="/assets/carplay/carplay-std-drivers-alert-800.jpg" srcset="/assets/carplay/carplay-std-drivers-alert-800.jpg 800w, /assets/carplay/carplay-std-drivers-alert-1280.jpg 1280w" sizes="(max-width: 900px) calc(100vw - 24px), 1116px" width="1280" height="768" alt="Fahrermodus in CarPlay mit einer Warnung vor einem Gelb-Sektor bei Aremberg." loading="lazy" decoding="async"></picture>
+                <figcaption>Die Warnung vor einem bestätigten Gelb-Sektor.</figcaption>
+            </figure>
+            <p class="cp-detail-note">Unterstützt deine Aufmerksamkeit. Ersetzt keine Streckenposten, Flaggen oder offiziellen Anweisungen an der Strecke.</p>
+        </article>
+
+        <article class="cp-detail" data-detail="status" aria-labelledby="cp-d-status" hidden>
+            <h3 id="cp-d-status">Track Status</h3>
+            <p class="cp-detail-lead">Die passive Live-Übersicht: die ganze Nordschleife auf einen Blick, auf einem Bildschirm, den du einfach offen lassen kannst.</p>
+            <figure class="cp-shot">
+                <picture><source media="(orientation: landscape) and (min-height: 501px)" type="image/avif" srcset="/assets/carplay/carplay-ws-status-clean-satellite-1280.avif 1280w, /assets/carplay/carplay-ws-status-clean-satellite-1920.avif 1920w" sizes="(min-width: 1260px) 1116px, calc(100vw - 112px)" width="1920" height="720"><source media="(orientation: landscape) and (min-height: 501px)" type="image/jpeg" srcset="/assets/carplay/carplay-ws-status-clean-satellite-1280.jpg 1280w, /assets/carplay/carplay-ws-status-clean-satellite-1920.jpg 1920w" sizes="(min-width: 1260px) 1116px, calc(100vw - 112px)" width="1920" height="720"><source type="image/avif" srcset="/assets/carplay/carplay-std-status-clean-satellite-800.avif 800w, /assets/carplay/carplay-std-status-clean-satellite-1280.avif 1280w" sizes="(max-width: 900px) calc(100vw - 24px), 1116px" width="1280" height="768"><img src="/assets/carplay/carplay-std-status-clean-satellite-800.jpg" srcset="/assets/carplay/carplay-std-status-clean-satellite-800.jpg 800w, /assets/carplay/carplay-std-status-clean-satellite-1280.jpg 1280w" sizes="(max-width: 900px) calc(100vw - 24px), 1116px" width="1280" height="768" alt="Track Status in CarPlay in der Satellitenansicht: die ganze Nordschleife in Grün, die aktuelle Position auf der Strecke und der eingeklappte Detailbereich." loading="lazy" decoding="async"></picture>
+                <figcaption>Satellitenansicht mit eingeklapptem Detailbereich.</figcaption>
+            </figure>
+            <ul class="cp-points">
+                <li>Die komplette Nordschleife mit deiner aktuellen Position.</li>
+                <li>Statusfarben direkt auf der Strecke: Gelb-Sektoren und Rot auf einen Blick.</li>
+                <li>Ein Detailbereich, wenn du ihn brauchst: wie lange Rot schon gilt und die Restzeit jeder Gelbphase.</li>
+                <li>Ansonsten einfach eine aufgeräumte Karte zum Offenlassen, in Standard- oder Satellitenansicht.</li>
+            </ul>
+            <figure class="cp-shot">
+                <picture><source media="(orientation: landscape) and (min-height: 501px)" type="image/avif" srcset="/assets/carplay/carplay-ws-status-red-yellow-1280.avif 1280w, /assets/carplay/carplay-ws-status-red-yellow-1920.avif 1920w" sizes="(min-width: 1260px) 1116px, calc(100vw - 112px)" width="1920" height="720"><source media="(orientation: landscape) and (min-height: 501px)" type="image/jpeg" srcset="/assets/carplay/carplay-ws-status-red-yellow-1280.jpg 1280w, /assets/carplay/carplay-ws-status-red-yellow-1920.jpg 1920w" sizes="(min-width: 1260px) 1116px, calc(100vw - 112px)" width="1920" height="720"><source type="image/avif" srcset="/assets/carplay/carplay-std-status-red-yellow-800.avif 800w, /assets/carplay/carplay-std-status-red-yellow-1280.avif 1280w" sizes="(max-width: 900px) calc(100vw - 24px), 1116px" width="1280" height="768"><img src="/assets/carplay/carplay-std-status-red-yellow-800.jpg" srcset="/assets/carplay/carplay-std-status-red-yellow-800.jpg 800w, /assets/carplay/carplay-std-status-red-yellow-1280.jpg 1280w" sizes="(max-width: 900px) calc(100vw - 24px), 1116px" width="1280" height="768" alt="Track Status in CarPlay: die Nordschleife in Rot mit einem Gelb-Sektor und ein Bereich mit „Track Red“ samt Dauer sowie zwei Gelb-Sektoren mit Restzeit." loading="lazy" decoding="async"></picture>
+                <figcaption>Mit geöffnetem Detailbereich bei Rot und Gelb (Beispieldaten).</figcaption>
+            </figure>
+            <p class="cp-detail-text">Track Status berücksichtigt außerdem die heutigen geplanten Öffnungszeiten. Außerhalb davon wird die Strecke hellblau dargestellt, mit den passenden Zeiten; aktive Gelb- und Rot-Meldungen bleiben immer sichtbar.</p>
+            <figure class="cp-shot">
+                <picture><source media="(orientation: landscape) and (min-height: 501px)" type="image/avif" srcset="/assets/carplay/carplay-ws-status-outside-hours-1280.avif 1280w, /assets/carplay/carplay-ws-status-outside-hours-1920.avif 1920w" sizes="(min-width: 1260px) 1116px, calc(100vw - 112px)" width="1920" height="720"><source media="(orientation: landscape) and (min-height: 501px)" type="image/jpeg" srcset="/assets/carplay/carplay-ws-status-outside-hours-1280.jpg 1280w, /assets/carplay/carplay-ws-status-outside-hours-1920.jpg 1920w" sizes="(min-width: 1260px) 1116px, calc(100vw - 112px)" width="1920" height="720"><source type="image/avif" srcset="/assets/carplay/carplay-std-status-outside-hours-800.avif 800w, /assets/carplay/carplay-std-status-outside-hours-1280.avif 1280w" sizes="(max-width: 900px) calc(100vw - 24px), 1116px" width="1280" height="768"><img src="/assets/carplay/carplay-std-status-outside-hours-800.jpg" srcset="/assets/carplay/carplay-std-status-outside-hours-800.jpg 800w, /assets/carplay/carplay-std-status-outside-hours-1280.jpg 1280w" sizes="(max-width: 900px) calc(100vw - 24px), 1116px" width="1280" height="768" alt="Track Status in CarPlay außerhalb der Öffnungszeiten: die Nordschleife in Hellblau und ein Bereich mit „Open today 17:30–19:30“ und „No active yellow reports“." loading="lazy" decoding="async"></picture>
+                <figcaption>Außerhalb der Öffnungszeiten, mit der heutigen Öffnungszeit.</figcaption>
+            </figure>
+        </article>
+
+        <article class="cp-detail" data-detail="guidance" aria-labelledby="cp-d-guidance" hidden>
+            <h3 id="cp-d-guidance">Streckenführung</h3>
+            <p class="cp-detail-lead"><strong>Orientierung, kein Coaching.</strong> Ein entspannter Weg, dich auf der Nordschleife zurechtzufinden und sie kennenzulernen.</p>
+            <figure class="cp-shot">
+                <picture><source media="(orientation: landscape) and (min-height: 501px)" type="image/avif" srcset="/assets/carplay/carplay-ws-track-guide-1280.avif 1280w, /assets/carplay/carplay-ws-track-guide-1920.avif 1920w" sizes="(min-width: 1260px) 1116px, calc(100vw - 112px)" width="1920" height="720"><source media="(orientation: landscape) and (min-height: 501px)" type="image/jpeg" srcset="/assets/carplay/carplay-ws-track-guide-1280.jpg 1280w, /assets/carplay/carplay-ws-track-guide-1920.jpg 1920w" sizes="(min-width: 1260px) 1116px, calc(100vw - 112px)" width="1920" height="720"><source type="image/avif" srcset="/assets/carplay/carplay-std-track-guide-800.avif 800w, /assets/carplay/carplay-std-track-guide-1280.avif 1280w" sizes="(max-width: 900px) calc(100vw - 24px), 860px" width="1280" height="768"><img src="/assets/carplay/carplay-std-track-guide-800.jpg" srcset="/assets/carplay/carplay-std-track-guide-800.jpg 800w, /assets/carplay/carplay-std-track-guide-1280.jpg 1280w" sizes="(max-width: 900px) calc(100vw - 24px), 860px" width="1280" height="768" alt="Streckenführung in CarPlay: eine Karte, die der Strecke folgt, mit dem Hinweis Aremberg in 951 Metern und danach Fuchsröhre." loading="lazy" decoding="async"></picture>
+                <figcaption>Testfahrt im Simulator mit Beispieldaten.</figcaption>
+            </figure>
+            <ul class="cp-points">
+                <li>Folgt deiner Position und nennt den nächsten Abschnitt oder Orientierungspunkt.</li>
+                <li>Hilft dir zu verstehen, wo du bist, während du die Strecke lernst.</li>
+                <li>Gesprochene Abschnittsansagen, die du am Autodisplay stummschalten kannst.</li>
+                <li>Optionale Warnungen vor bestätigten Gelb-Sektoren, die du in der Nürburg Guide App ein- oder ausschalten kannst.</li>
+            </ul>
+        </article>
+    </div>
+</dialog>
+
+<footer class="site-footer">
+
+        <div class="container footer-legal">
+
+            <div class="footer-brand">
+
+                <h3>
+                    Nürburg Guide
+                </h3>
+
+                <p>
+                    Unabhängige Informations-App für Besucher und Fahrer rund um die Nordschleife.
+                </p>
+
+            </div>
+
+
+            <div class="footer-social">
+
+                <h3>
+                    Folge uns
+                </h3>
+
+
+                <div
+                    class="social-links"
+                    aria-label="Social Media"
+                >
+
+                    <a
+                        class="social-icon"
+                        href="https://www.instagram.com/nuerburgguide/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Nürburg Guide auf Instagram öffnen"
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            focusable="false"
+                        >
+
+                            <path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 2A3.76 3.76 0 0 0 4 7.75v8.5A3.76 3.76 0 0 0 7.75 20h8.5A3.76 3.76 0 0 0 20 16.25v-8.5A3.76 3.76 0 0 0 16.25 4h-8.5Zm4.25 3.25A4.75 4.75 0 1 1 7.25 12 4.75 4.75 0 0 1 12 7.25Zm0 2A2.75 2.75 0 1 0 14.75 12 2.75 2.75 0 0 0 12 9.25Zm5-2.75a1.25 1.25 0 1 1-1.25 1.25A1.25 1.25 0 0 1 17 6.5Z"></path>
+
+                        </svg>
+
+                    </a>
+
+                <a class="social-icon" href="https://www.tiktok.com/@nuerburgguide" target="_blank" rel="noopener noreferrer" aria-label="Nürburg Guide auf TikTok öffnen" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M16 2h-3v13a3 3 0 1 1-3-3V9a6 6 0 1 0 6 6V8a8 8 0 0 0 5 2V7a5 5 0 0 1-5-5Z"></path></svg></a>
+<a class="social-icon" href="https://www.youtube.com/@nuerburgguide" target="_blank" rel="noopener noreferrer" aria-label="Nürburg Guide auf YouTube öffnen" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5a3 3 0 0 0-2.1 2.1A31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5Z"></path></svg></a>
+</div>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>
+                    Rechtliches
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <a href="/impressum.html">
+                            Impressum
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/kontakt.html">
+                            Kontakt
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/datenschutz.html">
+                            Datenschutz
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/nutzungsbedingungen.html">
+                            Nutzungsbedingungen
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Nürburg Guide UG (haftungsbeschränkt). Alle Rechte vorbehalten.
+            </p>
+
+        </div>
+
+    </footer>
+</body>
+</html>
