@@ -1,0 +1,17 @@
+# GitHub Pages (Jekyll) build settings.
+# The site is plain static HTML; this file only keeps internal development
+# material out of the published website. Runtime files (HTML, CSS, JS,
+# assets/, robots.txt, sitemap.xml, llms.txt, CNAME) must never be listed here.
+# See docs/WEBSITE_MAINTENANCE.md.
+exclude:
+  - tests/
+  - tools/
+  - docs/
+  - README.md
+  - CLAUDE.md
+  - HOMEPAGE-TICKER.md
+  - TF-CALENDAR-RESEARCH.md
+  - TRACKSTATUS.md
+  - TRACKSTATUS-ADS.md
+  - TRACKSTATUS-PANEL.md
+  - TRACKSTATUS-TICKER.md

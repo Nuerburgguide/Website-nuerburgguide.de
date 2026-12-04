@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Canonical, indexable pages only. Keep in sync with docs/WEBSITE_MAINTENANCE.md.
+     Not listed on purpose: noindex pages (/trackstatus/ in all languages, /rate/), the /en/carplay/
+     redirect, and /index.html-style aliases. CarPlay: EN /carplay/, DE /de/carplay/, ES /es/carplay/. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nuerburgguide.de/</loc></url>
+  <url><loc>https://nuerburgguide.de/ueber-uns.html</loc></url>
+  <url><loc>https://nuerburgguide.de/getspeed.html</loc></url>
+  <url><loc>https://nuerburgguide.de/kontakt.html</loc></url>
+  <url><loc>https://nuerburgguide.de/impressum.html</loc></url>
+  <url><loc>https://nuerburgguide.de/datenschutz.html</loc></url>
+  <url><loc>https://nuerburgguide.de/nutzungsbedingungen.html</loc></url>
+  <url><loc>https://nuerburgguide.de/en/</loc></url>
+  <url><loc>https://nuerburgguide.de/en/ueber-uns.html</loc></url>
+  <url><loc>https://nuerburgguide.de/en/getspeed.html</loc></url>
+  <url><loc>https://nuerburgguide.de/en/kontakt.html</loc></url>
+  <url><loc>https://nuerburgguide.de/en/impressum.html</loc></url>
+  <url><loc>https://nuerburgguide.de/en/datenschutz.html</loc></url>
+  <url><loc>https://nuerburgguide.de/en/nutzungsbedingungen.html</loc></url>
+  <url><loc>https://nuerburgguide.de/es/</loc></url>
+  <url><loc>https://nuerburgguide.de/es/ueber-uns.html</loc></url>
+  <url><loc>https://nuerburgguide.de/es/getspeed.html</loc></url>
+  <url><loc>https://nuerburgguide.de/es/kontakt.html</loc></url>
+  <url><loc>https://nuerburgguide.de/es/impressum.html</loc></url>
+  <url><loc>https://nuerburgguide.de/es/datenschutz.html</loc></url>
+  <url><loc>https://nuerburgguide.de/es/nutzungsbedingungen.html</loc></url>
+  <url><loc>https://nuerburgguide.de/carplay/</loc></url>
+  <url><loc>https://nuerburgguide.de/de/carplay/</loc></url>
+  <url><loc>https://nuerburgguide.de/es/carplay/</loc></url>
+</urlset>

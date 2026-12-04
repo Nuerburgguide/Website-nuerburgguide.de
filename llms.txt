@@ -1,0 +1,46 @@
+# Nürburg Guide
+
+> Nürburg Guide is an independent, community-driven app for Touristenfahrten (public driving sessions), visitors and fans of the Nürburgring Nordschleife. It is available for iPhone and Android and is not affiliated with Nürburgring 1927 GmbH & Co. KG.
+
+Official website: https://nuerburgguide.de/ (German), with English at https://nuerburgguide.de/en/ and Spanish at https://nuerburgguide.de/es/.
+
+## App features
+
+- Drivers Mode: quick reporting by the passenger and distance-based warnings while driving. The driver may only operate the app when the vehicle is safely stopped.
+- Live track status: Yellow sectors show local hazards; a Red status indicates a full track closure after serious incidents.
+- Explore: weather at the Ring, Touristenfahrten calendar, webcams, first-timer information, and SOS and emergency features.
+- Map and filters: viewing spots, parking, food, fuel stations, Ring locations and other places in the region.
+- Personalisation: animations on or off, warning distance (late, standard or early) and different warning sounds.
+- App languages: German, English, Dutch, French, Italian and Spanish.
+- Community reports can help warn others earlier. Official flags, light signals, track rules and on-site instructions always take priority.
+
+## Apple CarPlay (in testing)
+
+Nürburg Guide on Apple CarPlay is in testing and is announced for an upcoming iPhone update. It offers three modes: Drivers Mode (warnings before confirmed Yellow sectors and reporting from the car), Track Status (a live overview of the whole track) and Track Guidance (relaxed orientation and track knowledge). Preview: https://nuerburgguide.de/carplay/
+
+## Download
+
+- App Store: https://apps.apple.com/app/id6769304414
+- Google Play: https://play.google.com/store/apps/details?id=de.nuerburgguide.app
+
+## Important pages
+
+- [Home](https://nuerburgguide.de/en/): app overview, features and downloads
+- [About us](https://nuerburgguide.de/en/ueber-uns.html): who builds Nürburg Guide and partnership enquiries
+- [Book a GetSpeed experience](https://nuerburgguide.de/en/getspeed.html): GetSpeed RaceTaxi / experience booking via the partner's booking system
+- [CarPlay preview](https://nuerburgguide.de/carplay/): interactive preview of the upcoming CarPlay version
+- [Contact](https://nuerburgguide.de/en/kontakt.html): contact form and email
+- [Legal notice](https://nuerburgguide.de/en/impressum.html): company details (German version is legally authoritative)
+- [Privacy policy](https://nuerburgguide.de/en/datenschutz.html)
+- [Terms of use](https://nuerburgguide.de/en/nutzungsbedingungen.html)
+
+## Partners
+
+- GetSpeed RaceTaxi: https://nuerburgguide.de/en/getspeed.html
+- Rent4Ring: https://www.rent4ring.de/
+
+## Company and contact
+
+Nürburg Guide UG (haftungsbeschränkt), Germany. Email: info@nuerburgguide.de
+
+Social: https://www.instagram.com/nuerburgguide/ · https://www.tiktok.com/@nuerburgguide · https://www.youtube.com/@nuerburgguide
