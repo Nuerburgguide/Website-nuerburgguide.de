@@ -1,0 +1,113 @@
+/* Homepage hero (DE/EN/ES): three scroll states around a 3D device. Logic: /assets/hero3d/hero3d.js.
+   Loaded after styles.css and prototype.css. */
+
+@font-face { /* Montserrat (SIL OFL 1.1, see OFL.txt), Latin subset */
+  font-family: "NG Montserrat"; src: url("montserrat-latin.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap;
+}
+
+.hero3d { --ng-red: #ED2000; --ink: #15181d; --ink-2: #4f5864;
+          font-family: "NG Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); }
+
+/* Section background matches the bottom of the pin, so Safari's toolbar collapsing never reveals a seam. */
+.hero3d { position: relative; height: calc((100vh - var(--header-height, 72px)) + var(--scroll-len, 5.65) * 100vh); /* pre-svh browsers */
+          height: calc((100svh - var(--header-height, 72px)) + var(--scroll-len, 5.65) * 100svh); background: #e9ebee; }
+.hero3d-pin { position: sticky; top: var(--header-height, 72px); height: calc(100vh - var(--header-height, 72px));
+              height: calc(100svh - var(--header-height, 72px)); overflow: hidden; }
+/* Light studio: bright wall above, a slightly cooler floor tone below the device, faint warmth behind it. */
+.hero3d-glow { position: absolute; inset: 0;
+  background: radial-gradient(ellipse 30% 40% at 50% 54%, rgba(var(--glow-rgb, 237, 32, 0), var(--glow, .045)), transparent 70%),
+              radial-gradient(ellipse 70% 55% at 50% 38%, #fff 0%, rgba(255, 255, 255, 0) 100%),
+              linear-gradient(#f7f8f9 0%, #f2f3f5 62%, #e9ebee 100%); }
+.hero3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero3d-static { display: none; }
+
+.hero3d h1, .hero3d h2 { margin: 0; color: var(--ink); font-weight: 750; letter-spacing: -.035em; line-height: 1.05; text-wrap: balance; }
+
+/* State 1: copy block left-centre, stats under it. */
+.hero3d-intro { position: absolute; inset: 0; display: grid; column-gap: 24px; padding: 0 clamp(24px, 6vw, 110px);
+                grid-template-columns: min(460px, 34vw) 1fr auto; grid-template-rows: 1fr auto auto 1fr; will-change: opacity, transform; }
+.hero3d-copy { grid-column: 1; grid-row: 2; }
+.hero3d-intro h1 { font-size: clamp(34px, 3.6vw, 58px); }
+.hero3d-lead { margin: 20px 0 0; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; font-weight: 500; color: var(--ink-2); text-wrap: pretty; }
+
+.hero3d-stats { grid-column: 1; grid-row: 3; display: flex; margin: 46px 0 0; }
+.hero3d-stats div { display: flex; flex-direction: column-reverse; padding: 0 26px; border-left: 1px solid #d9dde2; }
+.hero3d-stats div:first-child { padding-left: 0; border-left: 0; }
+.hero3d-stats dd { margin: 0; font-size: clamp(32px, 3vw, 46px); font-weight: 750; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.hero3d-stats dt { margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+
+/* States 2 and 3 */
+.hero3d-state { position: absolute; top: 50%; translate: 0 -50%; left: 63vw; width: min(420px, 31vw); opacity: 0; pointer-events: none; will-change: opacity, transform; }
+.hero3d-state h2 { font-size: clamp(30px, 2.9vw, 46px); }
+.hero3d-track p { margin: 18px 0 0; font-size: 18px; line-height: 1.5; font-weight: 500; color: var(--ink-2); text-wrap: pretty; }
+.hero3d-final { left: 58vw; }
+.hero3d-final h2 { font-size: clamp(40px, 4.2vw, 68px); }
+.hero3d-cta { position: relative; display: inline-block; margin-top: 32px; }
+.hero3d .store-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 0; }
+.hero3d .store-row .store-badge-link img { height: 52px; width: auto; display: block; }
+.hero3d-carplay { margin: 16px 0 0; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+
+/* One attention impulse when the final composition settles: a soft ring around the badge area expands once
+   and fades. The official badges themselves are not animated. Re-arms on revisit. */
+.hero3d .store-row { position: relative; }
+.hero3d .store-row::before { content: ""; position: absolute; inset: -12px -14px; border-radius: 20px; pointer-events: none;
+  border: 1.5px solid rgba(237, 32, 0, .55); opacity: 0; }
+.hero3d.is-final .store-row::before { animation: cta-ring 1.7s cubic-bezier(.25, .6, .3, 1) .4s 1 both; }
+@keyframes cta-ring { 0% { opacity: 0; transform: scale(.96); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.05); } }
+.hero3d a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* Stacked layout: phones and portrait tablets (same query as hero3d.js). Copy top or bottom, device fitted between. */
+@media (max-aspect-ratio: 1/1), (max-width: 759px) and (min-height: 501px) {
+  .hero3d-intro { display: block; inset: auto; top: clamp(14px, 3vh, 44px); left: 20px; right: 20px; padding: 0; text-align: center; }
+  .hero3d-intro h1 { font-size: clamp(27px, 7.4vw, 54px); }
+  .hero3d-lead { margin: 8px auto 0; max-width: 34em; font-size: clamp(15px, 4vw, 22px); }
+  .hero3d-stats { justify-content: center; width: auto; margin: clamp(12px, 2.2vh, 28px) 0 0; }
+  .hero3d-stats div { padding: 0 clamp(12px, 3.5vw, 28px); }
+  .hero3d-stats dd { font-size: clamp(22px, 6vw, 40px); }
+  .hero3d-stats dt { font-size: 12px; margin-top: 4px; }
+  .hero3d-state, .hero3d-final { top: auto; bottom: clamp(16px, 3.5vh, 48px); translate: none; left: 20px; right: 20px; width: auto; text-align: center; }
+  .hero3d-state h2 { font-size: clamp(23px, 6.2vw, 42px); }
+  .hero3d-track p { margin: 8px auto 0; max-width: 30em; font-size: clamp(14.5px, 3.9vw, 19px); }
+  .hero3d-final h2 { font-size: clamp(30px, 8.6vw, 56px); }
+  .hero3d-cta { display: block; margin-top: clamp(14px, 2.4vh, 28px); }
+  .hero3d .store-row { justify-content: center; width: max-content; max-width: 100%; margin: 0 auto; gap: 12px; }
+  .hero3d .store-row .store-badge-link img { height: 46px; } /* ≥44 px touch target */
+  .hero3d-carplay { margin-top: 12px; font-size: 13px; }
+}
+
+/* Landscape phones: the live header leaves ~230-280 px for the hero, so a compact scale keeps every state whole. */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .hero3d-intro h1 { font-size: 28px; }
+  .hero3d-lead { margin-top: 10px; font-size: 15px; }
+  .hero3d-stats { margin-top: 18px; }
+  .hero3d-stats dd { font-size: 28px; }
+  .hero3d-stats dt { margin-top: 4px; font-size: 12px; }
+  .hero3d-track { width: min(400px, 34vw); }
+  .hero3d-final { width: min(400px, 40vw); }
+  .hero3d-state h2 { font-size: 26px; }
+  .hero3d-track p { margin-top: 10px; font-size: 15px; }
+  .hero3d-final h2 { font-size: 30px; }
+  .hero3d-cta { margin-top: 14px; }
+  .hero3d .store-row { gap: 10px; }
+  .hero3d .store-row .store-badge-link img { height: 44px; }
+  .hero3d-carplay { margin-top: 10px; font-size: 13px; }
+}
+
+/* Static fallback: no WebGL, reduced motion, or a load error. Everything readable and every link reachable. */
+.hero3d.is-static { height: auto; background: none; }
+.is-static .hero3d-pin { position: relative; top: 0; height: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+                         gap: 48px; padding: 64px clamp(20px, 5vw, 80px); }
+.is-static .hero3d-canvas { display: none; }
+.is-static .hero3d-pin { isolation: isolate; } .is-static .hero3d-glow { z-index: -1; } /* backdrop stays behind the reordered content */
+.hero3d.is-static :is(.hero3d-intro, .hero3d-state) { position: relative; inset: auto; top: auto; bottom: auto; translate: none; left: auto; right: auto;
+                                              width: min(420px, 100%); opacity: 1; pointer-events: auto; text-align: left; display: block; padding: 0; }
+.hero3d.is-static .hero3d-stats { justify-content: flex-start; width: auto; margin: 32px 0 0; }
+.hero3d.is-static .hero3d-intro { order: -1; } /* headline first; on wide screens it simply leads the row */
+.is-static .hero3d-static { display: block; position: relative; width: min(280px, 66vw); height: auto; aspect-ratio: 603 / 1311; border: 9px solid #1d1e21;
+                             border-radius: 44px; background: #1d1e21; box-shadow: 0 24px 50px rgba(20, 24, 30, .18); }
+@media (prefers-reduced-motion: reduce) { .hero3d .store-row::before { animation: none !important; } }
+
+/* Season countdown directly after the hero: no pull-up into the hero, soft hand-off from the hero's floor tone. */
+.design-prototype .hero3d ~ .season-countdown { --countdown-pull: 0px; padding-top: clamp(48px, 7vw, 104px); }
+.design-prototype .hero3d:not(.is-static) ~ .season-countdown { background: linear-gradient(#e9ebee, #fff clamp(48px, 7vw, 104px)); }

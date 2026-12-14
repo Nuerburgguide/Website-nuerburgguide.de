@@ -39,7 +39,7 @@
 
     <title>Nürburg Guide – App für Touristenfahrten an der Nordschleife</title>
     
-<link rel="preload" as="image" href="/assets/partners/getspeed/TF04042026-3759-1600.jpg" media="(max-width: 760px)" fetchpriority="high"><link rel="stylesheet" href="/assets/vendor/lenis/lenis.css"><link rel="stylesheet" href="/prototype.css?v=postlaunch-07">
+<link rel="stylesheet" href="/assets/vendor/lenis/lenis.css"><link rel="stylesheet" href="/prototype.css?v=postlaunch-07"><link rel="stylesheet" href="/assets/hero3d/hero3d.css?v=20261215-01"><link rel="preload" href="/assets/hero3d/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="modulepreload" href="/assets/hero3d/hero3d.js?v=20261215-01"><link rel="modulepreload" href="/assets/vendor/three/three-hero.min.js">
 <script defer src="/assets/vendor/lenis/lenis.min.js"></script><script defer src="/prototype.js?v=postlaunch-03"></script><script defer src="/site-theme.js?v=flow-22"></script><script defer src="/getspeed-motion.js?v=postlaunch-01"></script>
 </head>
 
@@ -70,165 +70,39 @@
 
     <main>
 
-        <!-- App Vorschau -->
-        
-        <!-- Download / Hero -->
-        <section
-            class="hero hero-home"
-            id="download"
-        >
-
-            <div class="container hero-home-grid">
-
-                <div class="hero-copy">
-
-                    
-
-                    <h1><span class="hero-heading-line">Die Nummer 1 App für</span> <span class="hero-heading-line">Touristenfahrten, Besucher</span> <span class="hero-heading-line">und Nordschleifen-Fans.</span></h1>
-
-                    <!-- Nutzerstatistik -->
-                    <div
-                        class="stats-grid hero-stats"
-                        aria-label="Nürburg Guide Nutzerstatistiken"
-                    >
-
-                        <!-- Nutzer letzte 30 Tage -->
-                        <div class="stat-item">
-
-                            <div class="stat-number">
-
-                                <span
-                                    class="counter"
-                                    data-target="2500"
-                                >2.500</span>
-
-                                <span class="stat-plus">
-                                    +
-                                </span>
-
-                            </div>
-
-                            <div class="stat-label">
-                                Letzte 30 Tage
-                            </div>
-
-                        </div>
-
-
-                        <!-- Nutzer insgesamt -->
-                        <div class="stat-item stat-item-main">
-
-                            <div class="stat-number">
-
-                                <span
-                                    class="counter"
-                                    data-target="8800"
-                                >8.800</span>
-
-                                <span class="stat-plus">
-                                    +
-                                </span>
-
-                            </div>
-
-                            <div class="stat-label">
-                                Nutzer insgesamt
-                            </div>
-
-                        </div>
-
-
-                        <!-- Länder -->
-                        <div class="stat-item">
-
-                            <div class="stat-number">
-
-                                <span
-                                    class="counter"
-                                    data-target="54"
-                                >54</span>
-
-                                <span class="stat-plus">
-                                    +
-                                </span>
-
-                            </div>
-
-                            <div class="stat-label">
-                                Länder vertreten
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Download CTA -->
-                    
-
-                </div>
-
-            </div>
-
-        </section>
+        <!-- Homepage hero: three scroll states around a 3D device (/assets/hero3d/). Reduced motion, no WebGL or a load error: static layout (.is-static). -->
+<section class="hero3d" id="download" aria-labelledby="hero-title" data-screen="/assets/hero3d/track-status-de.jpg">
+  <div class="hero3d-pin">
+    <div class="hero3d-glow" aria-hidden="true"></div>
+    <canvas class="hero3d-canvas" aria-hidden="true"></canvas>
+    <img class="hero3d-static" src="/assets/hero3d/track-status-de-m.jpg" width="603" height="1311" loading="lazy" decoding="async" alt="Streckenstatus der Nürburg Guide App mit der Nordschleife">
+    <div class="hero3d-intro">
+      <div class="hero3d-copy">
+        <h1 id="hero-title">Die Nr. 1 für Touristenfahrten.</h1>
+        <p class="hero3d-lead">Alles, was du für die Nordschleife brauchst, in einer App.</p>
+      </div>
+      <dl class="hero3d-stats" aria-label="Nürburg Guide in Zahlen">
+        <div><dt>Nutzer</dt><dd>8.800+</dd></div>
+        <div><dt>Länder</dt><dd>54+</dd></div>
+      </dl>
+    </div>
+    <div class="hero3d-state hero3d-track">
+      <h2>Wissen, was auf der Strecke passiert.</h2>
+      <p>Unterstützt von einer Community mit Tausenden Mitgliedern.</p>
+    </div>
+    <div class="hero3d-state hero3d-final">
+      <h2 lang="en">One lap ahead.</h2>
+      <div class="hero3d-cta">
+        <div class="store-row" role="group" aria-label="Nürburg Guide herunterladen"><a class="store-badge-link" href="https://apps.apple.com/app/id6769304414" target="_blank" rel="noopener noreferrer" aria-label="Nürburg Guide im App Store öffnen" ><img src="/assets/app-store-badge.png" width="250" height="74" alt="Download on the App Store" ></a><a class="store-badge-link" href="https://play.google.com/store/apps/details?id=de.nuerburgguide.app" target="_blank" rel="noopener noreferrer" aria-label="Nürburg Guide bei Google Play öffnen" ><img src="/assets/google-play-badge.png" width="250" height="75" alt="Get it on Google Play" ></a></div>
+        <p class="hero3d-carplay">Bald auch mit Apple CarPlay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("download").classList.add("is-static")</script>
 <!-- Touristenfahrten season countdown: target date lives only in /assets/countdown/season-countdown.js; section removes itself once the season has started. -->
 <section class="season-countdown" id="season-countdown" aria-labelledby="season-countdown-title" hidden><div class="container"><p class="season-countdown-eyebrow">Saison <span data-season-year></span></p><h2 class="season-countdown-title" id="season-countdown-title">Die Nordschleifen-Saison beginnt in</h2><div class="season-countdown-timer" role="timer" aria-label="Countdown bis zum Saisonstart"><div class="season-countdown-unit"><span class="season-countdown-value" data-unit="months">0</span><span class="season-countdown-label">Monate</span></div><div class="season-countdown-unit"><span class="season-countdown-value" data-unit="days">0</span><span class="season-countdown-label">Tage</span></div><div class="season-countdown-unit"><span class="season-countdown-value" data-unit="hours">00</span><span class="season-countdown-label">Stunden</span></div><div class="season-countdown-unit"><span class="season-countdown-value" data-unit="minutes">00</span><span class="season-countdown-label">Minuten</span></div><div class="season-countdown-unit"><span class="season-countdown-value" data-unit="seconds">00</span><span class="season-countdown-label">Sekunden</span></div></div></div></section>
 <script src="/assets/countdown/season-countdown.js?v=20261214-01"></script>
-<section class="download-scroll"><div class="container"><div
-                        class="download-cta"
-                        aria-label="Nürburg Guide herunterladen"
-                    >
-
-                        <div class="download-cta-content">
-
-                            
-
-                            <h3>Werde Teil der Nürburg Guide Community – jetzt kostenlos herunterladen.</h3>
-
-                            <p class="download-cta-text">
-                                Hol dir die Nürburg Guide App und entdecke alle wichtigen
-                                Informationen rund um die Nordschleife direkt auf deinem Smartphone.
-                            </p>
-
-                        </div>
-
-
-                        <div class="store-links-row">
-
-                            <a
-                                class="store-badge-link"
-                                href="https://apps.apple.com/app/id6769304414"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Nürburg Guide im App Store öffnen"
-                            >
-
-                                <img
-                                    src="assets/app-store-badge.png" width="250" height="74"
-                                    alt="Download on the App Store"
-                                >
-
-                            </a>
-
-
-                            <a
-                                class="store-badge-link"
-                                href="https://play.google.com/store/apps/details?id=de.nuerburgguide.app"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Nürburg Guide bei Google Play öffnen"
-                            >
-
-                                <img
-                                    src="assets/google-play-badge.png" width="250" height="75"
-                                    alt="Get it on Google Play"
-                                >
-
-                            </a>
-
-                        </div>
-
-                    </div></div></section>
 
 
         <!-- GetSpeed Teaser -->
@@ -287,34 +161,7 @@
             </div>
 
         </section>
-<section
-            class="app-preview-section app-preview-top" id="app-preview"
-        ><div class="preview-pin">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    
-
-                    <h2>
-                        Ein erster Blick in die Nürburg Guide App
-                    </h2>
-
-                    
-
-                </div>
-
-                
-            </div>
-        <div class="app-preview-frame"><div class="preview-edge-glow preview-glow-top" aria-hidden="true"></div><div class="preview-edge-glow preview-glow-bottom" aria-hidden="true"></div><img draggable="false"
-                        fetchpriority="low" src="assets/app-preview-wide-de.jpg" srcset="assets/app-preview-wide-de-3222.jpg 3222w, assets/app-preview-wide-de.jpg 6444w" sizes="(max-width: 760px) 212vh, 2990px" width="6444" height="1400"
-                        alt="Vorschau der Nürburg Guide App mit mehreren App-Screenshots"
-                    ></div></div></section>
-
-
-
-        <!-- Funktionen -->
+<!-- Funktionen -->
         <section class="logo-transition" aria-hidden="true"><div class="logo-pin"><img src="/assets/branding/logos/nuerburg-guide-logo-mark-orange-ed2000.svg" alt="" draggable="false"><div class="orange-fill"></div></div></section><section class="features-section">
 
             <div class="container">
@@ -578,14 +425,20 @@
 
             <p>
                 &copy; 2026 Nürburg Guide UG (haftungsbeschränkt). Alle Rechte vorbehalten.
-            </p>
+            </p><p class="footer-trademark">Apple CarPlay ist eine Marke der Apple Inc., die in den USA und weiteren Ländern und Regionen eingetragen ist.</p>
 
         </div>
 
     </footer>
 
 
-    <script src="script.js?v=20261122-01"></script>
+
+<script type="module">
+const hero = document.getElementById("download");
+if (!hero.classList.contains("is-static")) import("/assets/hero3d/hero3d.js?v=20261215-01").then((m) => m.initHero(hero))
+  .catch((err) => { hero.classList.add("is-static"); console.error("[hero3d]", err); });
+</script>
+<script nomodule>document.getElementById("download").classList.add("is-static")</script>
 
 <svg class="logo-vector-flight" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g><path fill="#ED2000" fill-rule="evenodd" d="M 131.00 2.00 L 317.00 2.00 L 275.00 173.00 L 455.00 173.00 L 412.00 346.00 L 230.00 347.00 L 189.00 517.00 L 369.00 517.00 L 326.00 687.00 L 148.00 687.00 L 189.00 519.00 L 2.00 519.00 L 45.00 344.00 L 231.00 344.00 L 236.00 327.00 L 273.00 173.00 L 89.00 173.00 Z M 545.00 2.00 L 735.00 2.00 C 753.00 2.00 768.00 10.00 781.00 25.00 C 793.00 40.00 803.00 59.00 814.00 81.00 L 1045.00 479.00 C 1057.00 500.00 1075.00 517.00 1102.00 527.00 C 1134.00 535.00 1172.00 535.00 1226.00 536.00 L 1498.00 534.00 L 1510.00 529.00 L 1517.00 522.00 L 1544.00 411.00 L 1358.00 411.00 L 1279.00 272.00 L 1770.00 271.00 L 1773.00 275.00 L 1692.00 595.00 L 1671.00 648.00 L 1659.00 665.00 L 1644.00 678.00 L 1626.00 686.00 L 1597.00 690.00 L 1108.00 690.00 L 1062.00 683.00 L 1026.00 669.00 L 979.00 644.00 L 948.00 622.00 L 919.00 596.00 L 890.00 563.00 L 859.00 518.00 L 835.00 471.00 L 679.00 212.00 L 560.00 687.00 L 375.00 687.00 Z M 1182.00 2.00 L 1837.00 4.00 L 1796.00 165.00 L 1232.00 168.00 C 1209.00 168.00 1194.00 172.00 1183.00 181.00 C 1171.00 194.00 1162.00 215.00 1156.00 229.00 L 1095.00 465.00 L 970.00 251.00 L 1001.00 121.00 C 1015.00 75.00 1055.00 40.00 1139.00 9.00 Z"/></g></svg></body>
 </html>
