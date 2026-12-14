@@ -5,18 +5,20 @@
  * SEASON START: single source of truth for the countdown.
  * ============================================================
  *
- * PROVISIONAL: Nürburgring has not yet published the official start of the
- * 2027 Touristenfahrten season. 6 March 2027, 08:00 local time at the
- * Nürburgring (CET, UTC+01:00; summer time only begins on 28 March 2027) is a
- * placeholder. Replace this value as soon as the official date and opening
- * time are published. Keep the explicit UTC offset so every visitor counts
- * down to the same instant, whatever their own time zone.
+ * DATE OFFICIAL, TIME PROVISIONAL: Nürburgring announced Sunday, 14 March 2027
+ * as the opening of the 2027 Touristenfahrten season
+ * (nuerburgring.de/news/nuerburgring-gibt-termine-fuer-touristenfahrten-2027-bekannt).
+ * No opening time has been published yet, so 08:00 local time at the
+ * Nürburgring (CET, UTC+01:00; summer time only begins on 28 March 2027) is
+ * still a placeholder. Replace it once the official opening time is published.
+ * Keep the explicit UTC offset so every visitor counts down to the same
+ * instant, whatever their own time zone.
  *
  * The season year shown in the heading is derived from this value as well.
  * Once the moment has passed, the whole section (including its spacing) is
  * removed and the homepage returns to its normal layout.
  */
-const SEASON_START = "2027-03-06T08:00:00+01:00";
+const SEASON_START = "2027-03-14T08:00:00+01:00";
 
 (() => {
  const section=document.getElementById("season-countdown");
