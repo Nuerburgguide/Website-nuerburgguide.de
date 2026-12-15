@@ -18,6 +18,7 @@ globalThis.runCalendarHoursTests = async function(source, calendarSource) {
   const check=(status,text,message)=>{
    assert(label.textContent===status,lang+' label: '+message);
    assert(hours.textContent===text&&hours.hidden===!text,lang+' hours: '+message);
+   assert((badge.dataset.hours==='outside')===(status===words[1]||status===words[2]),lang+' outside-hours colour flag: '+message);
   };
   check(words[1],times,'gap between windows');
   assert(badge.dataset.status==='green','technical status remains green');

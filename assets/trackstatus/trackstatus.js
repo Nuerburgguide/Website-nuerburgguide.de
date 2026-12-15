@@ -27,8 +27,7 @@
         // Keep the last known flags during outages, even when a local timer
         // reaches zero. Only a fresh snapshot can clear an offline flag.
         const serverNow = current.serverTime + Math.max(0, now - current.receivedAt);
-        const remaining = item => ({...item, remaining: Math.max(0, Math.ceil((item.expiresAt - serverNow) / 1000))});
-        return {...frozen, sectors: frozen.sectors.map(remaining), red: frozen.red ? remaining(frozen.red) : null};
+        return {...frozen, sectors: frozen.sectors.map(item => core.tick(item, serverNow)), red: frozen.red ? core.tick(frozen.red, serverNow) : null};
     }
     function render() {
         const view = viewNow();
@@ -48,8 +47,9 @@
         element('connection').hidden = !api && connection !== 'unavailable';
         page.dataset.connection = connection;
         element('red').hidden = !available || view.status !== 'red';
-        element('red-time').hidden = !view.red;
-        if (view.red) write(element('red-time'), core.format(view.red.remaining));
+        const elapsed = view.red?.elapsed ?? null;
+        element('red-time').hidden = elapsed === null;
+        if (elapsed !== null) write(element('red-time'), core.format(elapsed));
         const visible = available ? view.sectors : [];
         const signature = JSON.stringify(visible.map(item => [item.id, item.name]));
         if (signature !== rendered) {
@@ -70,9 +70,9 @@
         for (const item of visible) write(document.getElementById(`sector-time-${item.id}`), core.format(item.remaining));
         element('empty').hidden = visible.length > 0;
         write(element('empty'), available ? labels.empty : labels.unknown);
-        for (const {id, line} of lines) {
-            const color = core.color(id, view, available);
-            if (line.get('strokeColor') !== color) line.setOptions({strokeColor: color});
+        for (const item of lines) {
+            const color = core.color(item.id, view, available, element('badge').dataset.hours === 'outside');
+            if (item.color !== color) { item.color = color; item.paint(color); }
         }
     }
     function accept(data) {
@@ -186,78 +186,43 @@
         if (running && !request && (!source || source.readyState === EventSource.CLOSED)) openStream();
     });
 
-    async function initializeMap() {
-        if (!config.googleMapsBrowserKey || !window.TRACK_GEOMETRY?.length) return;
-        const message = element('map-message');
-        try {
-            await new Promise((resolve, reject) => {
-                const timeout = setTimeout(() => reject(new Error('Map timeout')), 15000);
-                window.initTrackStatusMap = () => { clearTimeout(timeout); resolve(); };
-                window.gm_authFailure = () => { clearTimeout(timeout); message.hidden = false; reject(new Error('Map authentication')); };
-                const url = new URL('https://maps.googleapis.com/maps/api/js');
-                url.search = new URLSearchParams({key: config.googleMapsBrowserKey, loading: 'async', callback: 'initTrackStatusMap', v: 'quarterly', language: document.documentElement.lang});
-                const script = document.createElement('script');
-                script.src = url.href;
-                script.async = true;
-                script.onerror = () => { clearTimeout(timeout); reject(new Error('Map unavailable')); };
-                document.head.append(script);
-            });
-            // Display only: leave Google's required attribution intact.
-            const map = new google.maps.Map(element('map'), {
-                center: {lat: 50.365, lng: 6.963}, zoom: 12.5,
-                mapTypeId: 'satellite', tilt: 0, disableDefaultUI: true,
-                zoomControl: false, fullscreenControl: false,
-                streetViewControl: false, mapTypeControl: false,
-                rotateControl: false, scaleControl: false, cameraControl: false,
-                gestureHandling: 'none', keyboardShortcuts: false,
-                scrollwheel: false, disableDoubleClickZoom: true,
-                headingInteractionEnabled: false, tiltInteractionEnabled: false,
-                clickableIcons: false
-            });
-            const bounds = new google.maps.LatLngBounds();
-            for (const sector of window.TRACK_GEOMETRY) {
-                sector.path.forEach(point => bounds.extend(point));
-                const options = {map, path: sector.path, geodesic: true, clickable: false, strokeOpacity: 1};
-                const outline = new google.maps.Polyline({...options, strokeColor: '#000000', strokeWeight: 7, zIndex: 10});
-                const line = new google.maps.Polyline({...options, strokeColor: '#858B93', strokeWeight: 6, zIndex: 11});
-                lines.push({id: sector.id, line, outline});
-            }
-            const fit = () => {
-                const canvas = element('map');
-                const display = document.documentElement.classList.contains('track-display-mode');
-                // Keep the smaller mobile track readable without oversized strokes.
-                const strokeScale = window.matchMedia('(max-width: 768px)').matches ? 0.8 : 1;
-                for (const {line, outline} of lines) {
-                    line.setOptions({strokeWeight: (display ? 8 : 6) * strokeScale});
-                    outline.setOptions({strokeWeight: (display ? 9 : 7) * strokeScale});
-                }
-                map.setOptions({isFractionalZoomEnabled: true});
-                const screen = canvas.getBoundingClientRect();
-                const slot = canvas.closest('.track-map-panel').getBoundingClientRect();
-                // Keep the existing left grid cell as the track's target area.
-                // Reserve the viewport bottom for Google's attribution.
-                const top = Math.max(0, Math.min(slot.top - screen.top, screen.height - 160));
-                const bottom = Math.max(top + 80, Math.min(slot.bottom - screen.top, screen.height - 28));
-                const gap = Math.round(Math.min(slot.width, bottom - top) * 0.08);
-                const mobileLandscape = display && window.matchMedia('(orientation: landscape) and (min-width: 480px) and (max-width: 1100px) and (max-height: 600px)').matches;
-                const shift = mobileLandscape ? 0 : display ? Math.min(36, gap * 0.45) : Math.min(24, gap * 0.35);
-                map.fitBounds(bounds, {
-                    left: Math.max(0, slot.left - screen.left) + gap - shift,
-                    right: Math.max(0, screen.right - slot.right) + gap + shift,
-                    top: top + gap,
-                    bottom: screen.height - bottom + gap
-                });
+    // Map layers (map-*.js) draw the track; this file owns status and colours.
+    const mapCanvas = element('map');
+    const mapPanel = () => mapCanvas.closest('.track-map-panel');
+    const isDisplay = () => document.documentElement.classList.contains('track-display-mode');
+    window.TrackStatusMap = Object.freeze({
+        canvas: mapCanvas, get panel() { return mapPanel(); },
+        geometry: window.TRACK_GEOMETRY || [], isDisplay,
+        addLine(id, paint) { lines.push({id, paint, color: null}); render(); },
+        strokes() {
+            // Keep the smaller mobile track readable without oversized strokes.
+            const scale = window.matchMedia('(max-width: 768px)').matches ? 0.8 : 1;
+            return {line: (isDisplay() ? 8 : 6) * scale, outline: (isDisplay() ? 9 : 7) * scale};
+        },
+        // Insets that place the track inside the map panel's grid cell,
+        // keeping the canvas bottom free for the provider's attribution.
+        padding() {
+            const screen = mapCanvas.getBoundingClientRect();
+            const slot = mapPanel().getBoundingClientRect();
+            const top = Math.max(0, Math.min(slot.top - screen.top, screen.height - 160));
+            const bottom = Math.max(top + 80, Math.min(slot.bottom - screen.top, screen.height - 28));
+            const gap = Math.round(Math.min(slot.width, bottom - top) * 0.08);
+            const mobileLandscape = isDisplay() && window.matchMedia('(orientation: landscape) and (min-width: 480px) and (max-width: 1100px) and (max-height: 600px)').matches;
+            const shift = mobileLandscape ? 0 : isDisplay() ? Math.min(36, gap * 0.45) : Math.min(24, gap * 0.35);
+            return {
+                left: Math.max(0, slot.left - screen.left) + gap - shift,
+                right: Math.max(0, screen.right - slot.right) + gap + shift,
+                top: top + gap,
+                bottom: screen.height - bottom + gap
             };
-            fit();
-            const mapResize = new ResizeObserver(fit);
-            mapResize.observe(element('map'));
-            mapResize.observe(element('map').closest('.track-map-panel'));
-            new MutationObserver(fit).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
-            message.hidden = true;
-            render();
-        } catch { message.hidden = false; }
-    }
+        },
+        onLayout(fit) {
+            const resize = new ResizeObserver(() => fit());
+            resize.observe(mapCanvas);
+            resize.observe(mapPanel());
+            new MutationObserver(() => fit()).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
+        }
+    });
     render();
-    initializeMap();
     start();
 })();

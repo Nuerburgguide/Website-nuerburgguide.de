@@ -406,6 +406,20 @@
         }
 
         initVehicleLinks();
+
+        // Page-scoped cookie dialog (data-consent-gate="raceticket"): no RaceTicket
+        // request before "accept"; fails closed if consent.js is missing. Remove the
+        // attribute to load immediately (once the tenant runs without optional tracking).
+        if (shell.dataset.consentGate) {
+            shell.dataset.state = "consent";
+            if (status) status.hidden = true;
+            if (!window.NGConsent) return;
+            window.NGConsent.gate({slot: shell, service: shell.dataset.consentGate, onLoad: function () {
+                if (status) status.hidden = false;
+                loadWidget(false);
+            }});
+            return;
+        }
         loadWidget(false);
     }
 

@@ -57,21 +57,25 @@
 @keyframes cta-ring { 0% { opacity: 0; transform: scale(.96); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.05); } }
 .hero3d a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
-/* Stacked layout: phones and portrait tablets (same query as hero3d.js). Copy top or bottom, device fitted between. */
+/* Stacked layout: phones and portrait tablets (same query as hero3d.js). Copy stays at the top, left-aligned, in every
+   state; the device is fitted below it. The pin fills the large viewport (Safari toolbar collapsed while scrolling), so no
+   empty band opens under it; hero3d.js keeps the device inside the area that stays visible when the toolbar shows. */
 @media (max-aspect-ratio: 1/1), (max-width: 759px) and (min-height: 501px) {
-  .hero3d-intro { display: block; inset: auto; top: clamp(14px, 3vh, 44px); left: 20px; right: 20px; padding: 0; text-align: center; }
+  .hero3d { height: calc((100lvh - var(--header-height, 72px)) + var(--scroll-len, 4.45) * 100svh); }
+  .hero3d-pin { height: calc(100lvh - var(--header-height, 72px)); }
+  .hero3d-intro { display: block; inset: auto; top: clamp(14px, 3vh, 44px); left: 20px; right: 20px; padding: 0; text-align: left; }
   .hero3d-intro h1 { font-size: clamp(27px, 7.4vw, 54px); }
-  .hero3d-lead { margin: 8px auto 0; max-width: 34em; font-size: clamp(15px, 4vw, 22px); }
-  .hero3d-stats { justify-content: center; width: auto; margin: clamp(12px, 2.2vh, 28px) 0 0; }
+  .hero3d-lead { margin: 8px 0 0; max-width: 34em; font-size: clamp(15px, 4vw, 22px); }
+  .hero3d-stats { justify-content: flex-start; width: auto; margin: clamp(12px, 2.2vh, 28px) 0 0; }
   .hero3d-stats div { padding: 0 clamp(12px, 3.5vw, 28px); }
   .hero3d-stats dd { font-size: clamp(22px, 6vw, 40px); }
   .hero3d-stats dt { font-size: 12px; margin-top: 4px; }
-  .hero3d-state, .hero3d-final { top: auto; bottom: clamp(16px, 3.5vh, 48px); translate: none; left: 20px; right: 20px; width: auto; text-align: center; }
+  .hero3d-state, .hero3d-final { top: clamp(14px, 3vh, 44px); bottom: auto; translate: none; left: 20px; right: 20px; width: auto; text-align: left; }
   .hero3d-state h2 { font-size: clamp(23px, 6.2vw, 42px); }
-  .hero3d-track p { margin: 8px auto 0; max-width: 30em; font-size: clamp(14.5px, 3.9vw, 19px); }
+  .hero3d-track p { margin: 8px 0 0; max-width: 30em; font-size: clamp(14.5px, 3.9vw, 19px); }
   .hero3d-final h2 { font-size: clamp(30px, 8.6vw, 56px); }
   .hero3d-cta { display: block; margin-top: clamp(14px, 2.4vh, 28px); }
-  .hero3d .store-row { justify-content: center; width: max-content; max-width: 100%; margin: 0 auto; gap: 12px; }
+  .hero3d .store-row { justify-content: flex-start; width: max-content; max-width: 100%; margin: 0; gap: 12px; }
   .hero3d .store-row .store-badge-link img { height: 46px; } /* ≥44 px touch target */
   .hero3d-carplay { margin-top: 12px; font-size: 13px; }
 }

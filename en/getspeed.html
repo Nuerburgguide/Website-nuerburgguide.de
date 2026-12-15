@@ -32,7 +32,8 @@
     <meta property="og:image:height" content="512">
     <meta property="og:image:alt" content="GetSpeed RaceTaxi on the Nürburgring Nordschleife">
     <title>Book a GetSpeed experience - Nürburg Guide</title>
-<link rel="stylesheet" href="/site-theme.css?v=20261129-01"></head>
+<link rel="stylesheet" href="/site-theme.css?v=20261215-05">
+<link rel="stylesheet" href="/assets/consent/consent.css?v=20261215-05"></head>
 
 <body class="site-redesign getspeed-page getspeed-dark">
     <header class="site-header">
@@ -45,7 +46,6 @@
                 <li><a href="/en/">Home</a></li>
                 <li><a href="ueber-uns.html">About us</a></li>
                 <li><a href="getspeed.html" aria-current="page">Book a Race Taxi</a></li>
-                <li><a href="/carplay/">CarPlay Preview</a></li>
             </ul>
         </nav>
         <nav class="language-switcher" aria-label="Choose language">
@@ -137,6 +137,7 @@
                     <div
                         class="raceticket-widget-shell"
                         data-raceticket-shell
+                        data-consent-gate="raceticket"
                         data-loading-text="Loading booking system ..."
                         data-error-text="The booking system could not be loaded right now."
                         data-retry-text="Try again"
@@ -156,6 +157,7 @@
 
                     <p class="getspeed-external-note">
                         The booking is processed through RaceTicket / GetSpeed. Availability, prices and booking terms come from the booking system.
+                        Privacy: <a href="https://raceticket.de/privacy" target="_blank" rel="noopener noreferrer">RaceTicket</a> · <a href="https://www.getspeed-racetaxi.de/datenschutz" target="_blank" rel="noopener noreferrer">GetSpeed</a>
                     </p>
                 </div>
             </div>
@@ -166,6 +168,8 @@
 <a class="social-icon" href="https://www.youtube.com/@nuerburgguide" target="_blank" rel="noopener noreferrer" aria-label="Open Nürburg Guide on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5a3 3 0 0 0-2.1 2.1A31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5Z"></path></svg></a>
 </div></div><div class="footer-links"><h3>Legal</h3><ul><li><a href="/en/impressum.html">Legal notice</a></li><li><a href="/en/kontakt.html">Contact</a></li><li><a href="/en/datenschutz.html">Privacy policy</a></li><li><a href="/en/nutzungsbedingungen.html">Terms of use</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Nürburg Guide UG (haftungsbeschränkt). All rights reserved.</p></div></footer>
 
-    <script src="../getspeed.js?v=20260822-15"></script>
+    <script src="/assets/consent/consent.js?v=20261215-06"></script>
+
+    <script src="../getspeed.js?v=20261215-05"></script>
 <script defer src="/site-theme.js?v=flow-22"></script><script defer src="/getspeed-motion.js?v=postlaunch-01"></script></body>
 </html>

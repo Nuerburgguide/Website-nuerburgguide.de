@@ -28,6 +28,8 @@
             } else if (calendar.closedDates.includes(today)) statusText = words.closed;
         }
         if (badge.dataset.status === 'green' && label.textContent !== statusText) label.textContent = statusText;
+        const hoursState = badge.dataset.status === 'green' && statusText !== page.dataset.green ? 'outside' : '';
+        if ((badge.dataset.hours || '') !== hoursState) badge.dataset.hours = hoursState;
         if (hours.textContent !== text) hours.textContent = text;
         hours.hidden = !text;
     }

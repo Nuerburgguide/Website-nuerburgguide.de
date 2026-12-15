@@ -1,0 +1,35 @@
+/* Page-scoped cookie dialog for the booking widget (see consent.js), plus the
+   fallback shown in the booking area while the widget is not loaded. */
+.ng-consent-dialog { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 1000; box-sizing: border-box; width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; padding: 20px 20px 16px; font-size: .92rem; line-height: 1.5; color: var(--color-text, #16191e); background: #fff; border: 1px solid var(--color-border, #dce0e5); border-radius: 20px; box-shadow: 0 18px 50px rgba(0, 0, 0, .22); }
+.ng-consent-dialog h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 900; line-height: 1.25; letter-spacing: -.01em; }
+.ng-consent-dialog h2:focus { outline: none; }
+.ng-consent-dialog p { margin: 0; }
+.ng-consent-text { color: var(--color-text-soft, #333a43); }
+.ng-consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.ng-consent-actions .ng-consent-button:last-child { grid-column: 1 / -1; }
+/* All choices look the same: no option is visually preferred. */
+.ng-consent-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; font: inherit; font-weight: 800; line-height: 1.2; text-align: center; color: var(--color-text, #16191e); background: var(--color-surface-soft, #f4f5f7); border: 1px solid var(--color-border, #dce0e5); border-radius: 12px; cursor: pointer; }
+.ng-consent-button:hover { background: var(--color-border-soft, #e9ebee); }
+.ng-consent-details { display: grid; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--color-border-soft, #e9ebee); }
+.ng-consent-details[hidden] { display: none; }
+.ng-consent-option { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; cursor: pointer; }
+.ng-consent-option input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--color-accent-dark, #c91b00); }
+.ng-consent-option strong { display: block; font-weight: 800; }
+.ng-consent-option small { display: block; margin-top: 2px; font-size: .84rem; color: var(--color-muted, #626a75); }
+.ng-consent-links { margin-top: 12px !important; font-size: .8rem; color: var(--color-muted, #626a75); }
+.ng-consent-links a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.ng-consent-fallback { display: grid; justify-items: center; gap: 14px; padding: clamp(28px, 6vw, 48px) 16px; text-align: center; color: inherit; }
+.ng-consent-fallback p { margin: 0; opacity: .8; }
+.ng-consent-direct { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; font-weight: 800; color: #fff; text-decoration: none; background: var(--color-accent, #ed2000); border-radius: var(--radius-pill, 999px); }
+.ng-consent-direct:hover { background: var(--color-accent-dark, #c91b00); }
+.ng-consent-change { display: block; min-height: 32px; margin: 10px 0 0 auto; padding: 4px 0; font: inherit; font-size: .82rem; color: inherit; opacity: .8; background: none; border: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.ng-consent-dialog :is(button, a, input):focus-visible, .ng-consent-direct:focus-visible, .ng-consent-change:focus-visible { outline: 3px solid var(--color-accent, #ed2000); outline-offset: 2px; }
+@media (max-width: 520px) {
+    .ng-consent-actions { gap: 6px; }
+    .ng-consent-dialog { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: auto; padding: 16px 16px 12px; border-radius: 18px; }
+}
+@media (max-width: 359px) {
+    .ng-consent-actions { grid-template-columns: 1fr; }
+}
+/* No loading indicator before the visitor has decided. */
+.raceticket-widget-shell[data-state="consent"] .raceticket-widget-status { display: none; }

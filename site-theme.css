@@ -31,7 +31,7 @@
 .site-redesign .language-switcher a[aria-current]{box-sizing:border-box;flex:0 0 var(--language-cell);width:var(--language-cell);min-width:var(--language-cell);height:44px;min-height:44px;padding:0;border:0;transform:none;background:transparent;border-radius:999px;box-shadow:none}
 .site-redesign .language-switcher .language-flag{width:22px;height:16px;object-fit:cover;transform:none;pointer-events:none}
 .site-redesign .language-switcher::before,
-.site-redesign .language-switcher::after{content:'';position:absolute;pointer-events:none;left:0;top:4px;bottom:4px;width:var(--language-width,44px);border-radius:999px;z-index:-1}
+.site-redesign .language-switcher::after{content:'';position:absolute;pointer-events:none;left:0;top:50%;width:var(--language-cell);height:var(--language-cell);margin-top:calc(var(--language-cell) / -2);border-radius:50%;z-index:-1} /* exact circle: width = height = cell */
 .site-redesign .language-switcher::before{transform:translate3d(var(--language-selected-x,4px),0,0);background:#85858538;box-shadow:inset 0 0 0 1px #7771;transition:none}
 .site-redesign .language-switcher::after{transform:translate3d(var(--language-x,4px),0,0);background:#88888816;box-shadow:inset 0 0 0 1px #88888814;opacity:var(--language-preview,0);transition:transform .46s cubic-bezier(.22,1,.36,1),opacity .22s ease;will-change:transform}
 .site-redesign.header-orange .language-switcher::before{background:#55544455}
@@ -133,12 +133,11 @@
 .site-redesign .legal-page h3{font-size:18px;line-height:1.4;font-weight:700;letter-spacing:0}
 .site-redesign .legal-page :is(p,li){font-size:16px;line-height:1.75}
 @media(max-width:760px){
- .site-redesign .header-container{grid-template-columns:minmax(0,1fr);gap:6px;padding-block:10px}
- .site-redesign .logo{grid-column:1;grid-row:1;justify-self:center}
- .site-redesign .language-switcher{grid-column:1;grid-row:2;justify-self:center;margin:0;--language-cell:40px;padding:2px 4px}
- .site-redesign .language-switcher::before,.site-redesign .language-switcher::after{top:2px;bottom:2px}
- .site-redesign .main-nav{grid-column:1;grid-row:3;justify-self:center;width:100%;min-width:0}
- .site-redesign .main-nav ul{justify-content:center;gap:2px}
+ .site-redesign .header-container{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 12px;min-height:0;padding-block:6px 9px}
+ .site-redesign .logo{grid-column:1;grid-row:1;justify-self:start}
+ .site-redesign .language-switcher{grid-column:2;grid-row:1;justify-self:end;margin:0;--language-cell:40px;padding:0 2px}
+ .site-redesign .main-nav{grid-column:1/-1;grid-row:2;justify-self:center;width:100%;min-width:0}
+ .site-redesign .main-nav ul{justify-content:center;flex-wrap:nowrap;gap:2px}
  .site-redesign .main-nav a{padding:8px 10px;font-size:clamp(10px,3vw,12px);white-space:nowrap}
  .site-redesign .legal-page{padding:24px 18px}
 }
@@ -151,7 +150,3 @@
 }
 @media(min-width:761px) and (max-width:860px){.site-redesign .main-nav a{padding-inline:8px}}
 
-/* Four nav items (incl. the CarPlay preview): compact on smaller desktops, and below 1260px
-   the nav gets its own centred row under logo and language switcher instead of wrapping. */
-@media(min-width:1260px) and (max-width:1499px){.site-redesign .main-nav ul{gap:2px}.site-redesign .main-nav a{font-size:12px;padding-inline:10px;white-space:nowrap}}
-@media(min-width:761px) and (max-width:1259px){.site-redesign .header-container{row-gap:8px}.site-redesign .main-nav{grid-column:1/-1;grid-row:2;justify-self:center;width:auto}.site-redesign .main-nav ul{justify-content:center;flex-wrap:nowrap;gap:2px}.site-redesign .main-nav a{font-size:12px;padding-inline:10px;white-space:nowrap}}

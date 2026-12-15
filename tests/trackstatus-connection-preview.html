@@ -45,7 +45,6 @@ async function load() {
     frame.srcdoc = page.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     await ready;
     const doc = frame.contentDocument;
-    doc.getElementById('track-map-message').hidden = true;
     doc.getElementById('track-label').textContent = 'Open';
     doc.getElementById('track-badge').dataset.status = 'green';
     doc.getElementById('track-dot').className = 'track-dot green';

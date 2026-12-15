@@ -7,7 +7,6 @@ globalThis.runMobileLayoutTests = async function () {
         return {x: r.x, y: r.y, w: r.width, h: r.height, b: r.bottom, r: r.right};
     };
     const settle = () => new Promise(resolve => setTimeout(resolve, 80));
-    $('#track-map-message').hidden = true;
     $('#track-connection').setAttribute('aria-label', 'Verbunden');
     $('#track-page').dataset.connection = 'connected';
     $('#track-calendar-hours').textContent = '08:00–12:00 · 17:30–19:30';

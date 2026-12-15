@@ -7,6 +7,7 @@ exclude:
   - tests/
   - tools/
   - docs/
+  - _preview/
   - README.md
   - CLAUDE.md
   - HOMEPAGE-TICKER.md
@@ -14,4 +15,3 @@ exclude:
   - TRACKSTATUS.md
   - TRACKSTATUS-ADS.md
   - TRACKSTATUS-PANEL.md
-  - TRACKSTATUS-TICKER.md

@@ -8,7 +8,7 @@ globalThis.runTrackTransportTests = async function (sourceCode) {
         const labels = {green:'Open',yellow:'yellow',red:'Closed',unknown:'unknown',empty:'empty',connected:'connected',reconnecting:'reconnecting',stale:'stale',unavailable:'unavailable',loading:'loading'};
         function node() { return {attributes:{},textContent:'',dataset:{...labels},className:'',hidden:false,children:[],append(...x){this.children.push(...x);},replaceChildren(...x){this.children=x;},setAttribute(k,v){this.attributes[k]=v;}}; }
         const doc = {hidden:false,documentElement:{lang:'de'},getElementById(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id);},createElement:node,createTextNode:text=>({textContent:text}),addEventListener:(name,fn)=>{listeners[name]=fn;}};
-        const win = {TrackStatusCore:globalThis.TrackStatusCore,TRACK_STATUS_CONFIG:{publicApiOrigin:enabled?'https://api.example.test':'',googleMapsBrowserKey:''},addEventListener:(name,fn)=>{listeners[name]=fn;}};
+        const win = {TrackStatusCore:globalThis.TrackStatusCore,TRACK_STATUS_CONFIG:{publicApiOrigin:enabled?'https://api.example.test':''},addEventListener:(name,fn)=>{listeners[name]=fn;}};
         class Stream {
             static CLOSED=2;
             constructor(url,options){this.url=url;this.options=options;this.events={};this.closed=false;this.readyState=0;streams.push(this);}

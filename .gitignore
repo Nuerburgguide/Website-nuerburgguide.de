@@ -10,3 +10,6 @@
 /assets/partners/getspeed/video/VideoNLS.mp4
 /assets/partners/getspeed/video/C3714_3_prob3.mp4
 /assets/partners/getspeed/video/C3714_5_prob3.mp4
+
+# Generated local previews (tools/build-previews.py)
+_preview/

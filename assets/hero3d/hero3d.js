@@ -206,20 +206,28 @@ export async function initHero(section) {
   const DIST = 80; camera.position.set(0, 0, DIST);
   let W = 1, H = 1, visH = 1, visW = 1, stacked = false, P = C.poses.desktop;
 
-  // Stacked layout: fit the device between the copy and the pin edge for each state, measured from the live layout,
-  // so headline, stats, badges and device never overlap at any phone or tablet size.
+  // Stacked layout: the copy sits at the top in every state; the device is fitted between the copy and the bottom of
+  // the area that stays visible with Safari's toolbar shown (pin height minus the lvh-svh difference), measured from the
+  // live layout, so headline, stats, badges and device never overlap at any phone or tablet size.
   function fitPose(top, bottom) {
     const g = C.stackedGap, avail = bottom - top - 2 * g;
     const h = Math.min(avail * 0.9 / H, 0.6, (0.72 * W) / (H * DEV.w / DEV.h)); // 0.9: room for lean + shadow; 0.6 caps tablets
     return { cx: 0.5, cy: (top + bottom) / 2 / H, h: Math.max(h, 0.12) };
   }
   const box = (el) => ({ top: el.offsetTop, bottom: el.offsetTop + el.offsetHeight });
+  const toolbar = pin.appendChild(document.createElement("div")); // measures 100lvh - 100svh (0 where unsupported)
+  toolbar.style.cssText = "position:absolute;visibility:hidden;pointer-events:none;height:calc(100lvh - 100svh)";
 
   function resize() {
     if (pin.clientWidth === W && pin.clientHeight === H && STACKED.matches === stacked) return; // e.g. Safari toolbar show/hide
     W = pin.clientWidth; H = pin.clientHeight; stacked = STACKED.matches;
     layoutPhases();
-    P = stacked ? { start: fitPose(box(intro).bottom, H), track: fitPose(0, box(track).top), end: fitPose(0, box(final).top) } : C.poses.desktop;
+    if (stacked) {
+      // Splash and Track Status share one pose (below the taller copy), so the device keeps its size and place while it
+      // turns; only the move into the download state may rescale.
+      const visible = H - toolbar.offsetHeight, hero = fitPose(Math.max(box(intro).bottom, box(track).bottom), visible);
+      P = { start: hero, track: hero, end: fitPose(box(final).bottom, visible) };
+    } else P = C.poses.desktop;
     renderer.setPixelRatio(Math.min(devicePixelRatio, W < 760 ? 1.5 : 2));
     renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();

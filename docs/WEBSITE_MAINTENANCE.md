@@ -64,3 +64,27 @@ A change is not finished because a file was edited. Historically, edits were mad
 - Confirm the edited file is the one served at the public URL (see the table above).
 - Grep again for the old value: no public page may still contain it.
 - After deployment, check the live URL in every language (GitHub Pages caches for about 10 minutes).
+
+## 8. Track status map and local preview
+
+**Map: local aerial image, no third parties.**
+- `assets/trackstatus/map-local.js` draws the track (`geometry.js`) as SVG over `assets/trackstatus/map/nordschleife-{2700,5400}.webp`.
+- The images are a Web Mercator (EPSG:3857) crop of the RLP orthophotos: WMS `https://geo4.service24.rlp.de/wms/rp_dop20.fcgi`, layer `rp_dop20`, BBOX `764000,6501000,792000,6518000` (5400×3279 and 2700×1639 px; a flight-block seam at x≈782700 is softened in CSS), retrieved 2026-12-15. If you regenerate them, keep BBOX and pixel size in sync with `IMAGE` in `map-local.js`.
+- The image is continuous; there is no solid fill or fade. The hazier east flight block is toned by one CSS overlay (`.track-aerial-stage::after` in `trackstatus.css`); adjust its `left` if the BBOX changes.
+- The attribution shown in the map is required by the licence (Datenlizenz Deutschland – Namensnennung 2.0). Update its year when the image is regenerated.
+- There is no map key or consent dialog. Do not add external map scripts.
+
+**Status panel and timers (same rules as the app).**
+- Status row neutral, colour only in the dot. Yellow sectors are filled `#FCE91C` with a countdown to `expires_at`. Red is a filled `#E50000` tile; its timer counts **up** from `track_red.activated_at`, and without that field no duration is shown. Outside opening hours (from the calendar) the dot and the green track turn `#64D2FF`. Unavailable is grey `#858B93`.
+- Clock format as in the app: `mm:ss`, from one hour `h:mm:ss`.
+
+**Booking widget: page-scoped cookie dialog.**
+- `data-consent-gate="raceticket"` on the booking shell (all three `getspeed.html`) makes `getspeed.js` ask first (`assets/consent/consent.js`): "Nur notwendige", "Alle akzeptieren", "Weitere Informationen / Einstellungen". Only these three pages show it.
+- Accept loads the widget. Necessary-only keeps it unloaded and shows the direct link `https://raceticket.de/under8-gmbh`. "Cookie-Einstellungen" below the booking area changes the decision; withdrawing reloads the page.
+- The decision is stored in localStorage `ng.consent` (`{raceticket: {v, d, a}}`). Bump `VERSION` in `consent.js` when the texts or the services change materially, so everyone is asked again.
+- Remove the attribute only once the RaceTicket tenant runs without non-essential tracking.
+
+**Local preview on a phone (same Wi-Fi):**
+- Run `python3 tools/preview-server.py 8778`, then open `http://<Mac IP>:8778/`. It serves public file types only and supports byte ranges, which Safari needs for video.
+- The production API allows CORS only for `https://nuerburgguide.de`, so track status is "unavailable" in a local preview. That is expected.
+- For status states with **test data**, run `python3 tools/build-previews.py` and open `/_preview/trackstatus.html?state=green|yellow|red|red-legacy|outside|unavailable` (`red` has `activated_at`, `red-legacy` has not). `_preview/` is generated, gitignored and excluded from Pages.

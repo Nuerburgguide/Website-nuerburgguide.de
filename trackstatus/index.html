@@ -20,20 +20,21 @@
 
 
 <link rel="stylesheet" href="/styles.css?v=20261122-01">
-<link rel="stylesheet" href="/assets/trackstatus/trackstatus.css?v=20260925-01">
+<link rel="stylesheet" href="/assets/trackstatus/trackstatus.css?v=20261215-05">
 <title>Trackstatus – Nürburg Guide</title>
-<script defer src="/assets/trackstatus/config.js?v=20260909-02"></script>
-<script defer src="/assets/trackstatus/core.js?v=20260909-02"></script>
+<script defer src="/assets/trackstatus/config.js?v=20261215-04"></script>
+<script defer src="/assets/trackstatus/core.js?v=20261215-05"></script>
 <script defer src="/assets/trackstatus/geometry.js?v=20260909-02"></script>
-<script defer src="/assets/trackstatus/trackstatus.js?v=20260927-02"></script>
+<script defer src="/assets/trackstatus/trackstatus.js?v=20261215-05"></script>
+<script defer src="/assets/trackstatus/map-local.js?v=20261215-05"></script>
 <script defer src="/assets/trackstatus/display.js?v=20260911-01"></script>
 <script defer src="/assets/trackstatus/ad.js?v=20260910-02"></script>
 <script defer src="/assets/trackstatus/ad-backend.js?v=20260910-02"></script>
 <script defer src="/assets/ticker/calendar.js?v=20260910-01"></script>
-<script defer src="/assets/trackstatus/calendar-hours.js?v=20260927-02"></script>
+<script defer src="/assets/trackstatus/calendar-hours.js?v=20261215-05"></script>
 <script defer src="/assets/trackstatus/yellow-scroll.js?v=20260910-01"></script>
 <script defer src="/assets/trackstatus/mobile-layout.js?v=20260911-02"></script>
-<link rel="stylesheet" href="/site-theme.css?v=20261129-01"></head>
+<link rel="stylesheet" href="/site-theme.css?v=20261215-05"></head>
 <body class="site-redesign">
 <header class="site-header">
     <div class="container header-container">
@@ -45,7 +46,6 @@
                 <li><a href="/">Startseite</a></li>
                 <li><a href="/ueber-uns.html">Über uns</a></li>
                 <li><a href="/getspeed.html">Race Taxi buchen</a></li>
-                <li><a href="/de/carplay/">CarPlay-Vorschau</a></li>
             </ul>
         </nav>
         <nav class="language-switcher" aria-label="Sprache auswählen">
@@ -61,12 +61,12 @@
 <div class="track-layout">
 <section class="track-map-panel" aria-label="Nordschleife">
 <div class="track-map-wrap"><div id="track-map" class="track-map"></div>
-<div id="track-map-message" class="track-map-message"><div><strong>Satellitenkarte noch nicht verfügbar</strong><p>Die Karte wird nach der Einrichtung freigeschaltet.</p></div></div></div>
+</div>
 </section>
 <section class="track-panel" aria-label="Trackstatus">
 <div id="track-badge" class="track-badge" data-status="unknown" role="status"><i id="track-dot" class="track-dot" aria-hidden="true"></i><span id="track-label">Live-Status derzeit nicht verfügbar</span><span id="track-calendar-hours" class="track-calendar-hours" hidden></span><span id="track-connection" class="track-connection" role="img" tabindex="0" aria-label="Verbindung wird hergestellt" title="Verbindung wird hergestellt"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g class="track-signal"><path d="M3 8.5a14 14 0 0 1 18 0M6.5 12a8.5 8.5 0 0 1 11 0M10 15.5a3 3 0 0 1 4 0"/><circle cx="12" cy="19" r=".9" fill="currentColor" stroke="none"/></g><path class="track-signal-error" d="m3 3 18 18"/><path class="track-signal-loading" d="M20 12a8 8 0 1 1-8-8"/></svg></span></div>
 
-<div id="track-red" class="track-red" hidden><strong>Strecke aktuell geschlossen</strong><output id="track-red-time" aria-label="Restzeit"></output></div>
+<div id="track-red" class="track-red" hidden><strong>Strecke aktuell geschlossen</strong><output id="track-red-time" aria-label="Dauer der Sperrung"></output></div>
 <h2>Aktive gelbe Sektoren</h2><ul id="track-yellows" class="track-yellows"></ul><p id="track-empty" class="track-empty">Status nicht verfügbar</p>
 <aside id="track-ad" class="track-ad" aria-label="Werbung" hidden></aside>
 </section></div>

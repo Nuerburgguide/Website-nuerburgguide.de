@@ -32,7 +32,8 @@
     <meta property="og:image:height" content="512">
     <meta property="og:image:alt" content="GetSpeed RaceTaxi auf der Nürburgring Nordschleife">
     <title>GetSpeed Experience buchen - Nürburg Guide</title>
-<link rel="stylesheet" href="/site-theme.css?v=20261129-01"></head>
+<link rel="stylesheet" href="/site-theme.css?v=20261215-05">
+<link rel="stylesheet" href="/assets/consent/consent.css?v=20261215-05"></head>
 
 <body class="site-redesign getspeed-page getspeed-dark">
     <header class="site-header">
@@ -45,7 +46,6 @@
                 <li><a href="/">Startseite</a></li>
                 <li><a href="ueber-uns.html">Über uns</a></li>
                 <li><a href="getspeed.html" aria-current="page">Race Taxi buchen</a></li>
-                <li><a href="/de/carplay/">CarPlay-Vorschau</a></li>
             </ul>
         </nav>
         <nav class="language-switcher" aria-label="Sprache auswählen">
@@ -129,7 +129,7 @@
                 <div class="getspeed-booking-card">
                     <div class="getspeed-booking-head">
                         <div>
-                            <p class="eyebrow">Booking</p>
+                            <p class="eyebrow">Buchung</p>
                             <h2 id="booking-title">Deine Experience buchen</h2>
                         </div>
                     </div>
@@ -137,6 +137,7 @@
                     <div
                         class="raceticket-widget-shell"
                         data-raceticket-shell
+                        data-consent-gate="raceticket"
                         data-loading-text="Buchungssystem wird geladen ..."
                         data-error-text="Das Buchungssystem konnte gerade nicht geladen werden."
                         data-retry-text="Erneut versuchen"
@@ -156,6 +157,7 @@
 
                     <p class="getspeed-external-note">
                         Die Buchung wird über RaceTicket / GetSpeed verarbeitet. Verfügbarkeit, Preise und Buchungsbedingungen stammen aus dem Buchungssystem.
+                        Datenschutz: <a href="https://raceticket.de/datenschutz" target="_blank" rel="noopener noreferrer">RaceTicket</a> · <a href="https://www.getspeed-racetaxi.de/datenschutz" target="_blank" rel="noopener noreferrer">GetSpeed</a>
                     </p>
                 </div>
             </div>
@@ -267,6 +269,8 @@
 
     </footer>
 
-    <script src="getspeed.js?v=20260822-15"></script>
+    <script src="/assets/consent/consent.js?v=20261215-06"></script>
+
+    <script src="getspeed.js?v=20261215-05"></script>
 <script defer src="/site-theme.js?v=flow-22"></script><script defer src="/getspeed-motion.js?v=postlaunch-01"></script></body>
 </html>

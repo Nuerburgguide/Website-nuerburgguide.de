@@ -272,7 +272,7 @@ body.design-prototype{overflow-x:clip}
 .design-prototype .language-switcher a[aria-current]{box-sizing:border-box;flex:0 0 var(--language-cell);width:var(--language-cell);min-width:var(--language-cell);height:44px;min-height:44px;padding:0;border:0;transform:none;background:transparent;border-radius:999px;box-shadow:none}
 .design-prototype .language-switcher .language-flag{width:22px;height:16px;object-fit:cover;transform:none;pointer-events:none}
 .design-prototype .language-switcher::before,
-.design-prototype .language-switcher::after{content:'';position:absolute;pointer-events:none;left:0;top:4px;bottom:4px;width:var(--language-width,44px);border-radius:999px;z-index:-1}
+.design-prototype .language-switcher::after{content:'';position:absolute;pointer-events:none;left:0;top:50%;width:var(--language-cell);height:var(--language-cell);margin-top:calc(var(--language-cell) / -2);border-radius:50%;z-index:-1} /* exact circle: width = height = cell */
 .design-prototype .language-switcher::before{transform:translate3d(var(--language-selected-x,4px),0,0);background:#85858538;box-shadow:inset 0 0 0 1px #7771;transition:none}
 .design-prototype .language-switcher::after{transform:translate3d(var(--language-x,4px),0,0);background:#88888816;box-shadow:inset 0 0 0 1px #88888814;opacity:var(--language-preview,0);transition:transform .46s cubic-bezier(.22,1,.36,1),opacity .22s ease;will-change:transform}
 .design-prototype.header-orange .language-switcher::before{background:#55544455}
@@ -390,12 +390,11 @@ body.design-prototype{overflow-x:clip}
 .design-prototype .preview-glow-bottom{height:52px;bottom:-36px;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
 .design-prototype .app-preview-frame>img{-webkit-mask-image:linear-gradient(transparent,#000 7px,#000 calc(100% - 7px),transparent);mask-image:linear-gradient(transparent,#000 7px,#000 calc(100% - 7px),transparent)}
 @media(max-width:760px){
- .design-prototype .header-container{grid-template-columns:minmax(0,1fr);gap:6px;padding-block:10px}
- .design-prototype .logo{grid-column:1;grid-row:1;justify-self:center}
- .design-prototype .language-switcher{grid-column:1;grid-row:2;justify-self:center;margin:0;--language-cell:40px;padding:2px 4px}
- .design-prototype .language-switcher::before,.design-prototype .language-switcher::after{top:2px;bottom:2px}
- .design-prototype .main-nav{grid-column:1;grid-row:3;justify-self:center;width:100%;min-width:0}
- .design-prototype .main-nav ul{justify-content:center;gap:2px}
+ .design-prototype .header-container{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 12px;min-height:0;padding-block:6px 9px}
+ .design-prototype .logo{grid-column:1;grid-row:1;justify-self:start}
+ .design-prototype .language-switcher{grid-column:2;grid-row:1;justify-self:end;margin:0;--language-cell:40px;padding:0 2px}
+ .design-prototype .main-nav{grid-column:1/-1;grid-row:2;justify-self:center;width:100%;min-width:0}
+ .design-prototype .main-nav ul{justify-content:center;flex-wrap:nowrap;gap:2px}
  .design-prototype .main-nav a{padding:8px 10px;font-size:clamp(10px,3vw,12px);white-space:nowrap}
  .design-prototype.motion-ready .preview-pin{height:100svh;padding-top:calc(var(--header-height,170px) + 16px);padding-bottom:30px}
  .design-prototype .preview-pin .section-heading{margin-bottom:26px}
@@ -449,7 +448,3 @@ body.design-prototype{overflow-x:clip}
 }
 @media(min-width:761px) and (max-width:860px){.design-prototype .main-nav a{padding-inline:8px}}
 
-/* Four nav items (incl. the CarPlay preview): compact on smaller desktops, and below 1260px
-   the nav gets its own centred row under logo and language switcher instead of wrapping. */
-@media(min-width:1260px) and (max-width:1499px){.design-prototype .main-nav ul{gap:2px}.design-prototype .main-nav a{font-size:12px;padding-inline:10px;white-space:nowrap}}
-@media(min-width:761px) and (max-width:1259px){.design-prototype .header-container{row-gap:8px}.design-prototype .main-nav{grid-column:1/-1;grid-row:2;justify-self:center;width:auto}.design-prototype .main-nav ul{justify-content:center;flex-wrap:nowrap;gap:2px}.design-prototype .main-nav a{font-size:12px;padding-inline:10px;white-space:nowrap}}

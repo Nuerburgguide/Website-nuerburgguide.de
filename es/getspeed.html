@@ -32,7 +32,8 @@
     <meta property="og:image:height" content="512">
     <meta property="og:image:alt" content="GetSpeed RaceTaxi en la Nürburgring Nordschleife">
     <title>Reservar una experiencia GetSpeed - Nürburg Guide</title>
-<link rel="stylesheet" href="/site-theme.css?v=20261129-01"></head>
+<link rel="stylesheet" href="/site-theme.css?v=20261215-05">
+<link rel="stylesheet" href="/assets/consent/consent.css?v=20261215-05"></head>
 
 <body class="site-redesign getspeed-page getspeed-dark">
     <header class="site-header">
@@ -45,7 +46,6 @@
                 <li><a href="/es/">Inicio</a></li>
                 <li><a href="ueber-uns.html">Sobre nosotros</a></li>
                 <li><a href="getspeed.html" aria-current="page">Reservar Race Taxi</a></li>
-                <li><a href="/es/carplay/">Vista previa de CarPlay</a></li>
             </ul>
         </nav>
         <nav class="language-switcher" aria-label="Elegir idioma">
@@ -129,7 +129,7 @@
                 <div class="getspeed-booking-card">
                     <div class="getspeed-booking-head">
                         <div>
-                            <p class="eyebrow">Booking</p>
+                            <p class="eyebrow">Reserva</p>
                             <h2 id="booking-title">Reserva tu experiencia</h2>
                         </div>
                     </div>
@@ -137,6 +137,7 @@
                     <div
                         class="raceticket-widget-shell"
                         data-raceticket-shell
+                        data-consent-gate="raceticket"
                         data-loading-text="Cargando sistema de reservas ..."
                         data-error-text="El sistema de reservas no se ha podido cargar."
                         data-retry-text="Intentarlo de nuevo"
@@ -156,6 +157,7 @@
 
                     <p class="getspeed-external-note">
                         La reserva se procesa mediante RaceTicket / GetSpeed. La disponibilidad, los precios y las condiciones de reserva proceden del sistema de reservas.
+                        Privacidad: <a href="https://raceticket.de/privacy" target="_blank" rel="noopener noreferrer">RaceTicket</a> · <a href="https://www.getspeed-racetaxi.de/datenschutz" target="_blank" rel="noopener noreferrer">GetSpeed</a>
                     </p>
                 </div>
             </div>
@@ -166,6 +168,8 @@
 <a class="social-icon" href="https://www.youtube.com/@nuerburgguide" target="_blank" rel="noopener noreferrer" aria-label="Abrir Nürburg Guide en YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5a3 3 0 0 0-2.1 2.1A31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5Z"></path></svg></a>
 </div></div><div class="footer-links"><h3>Información legal</h3><ul><li><a href="/es/impressum.html">Aviso legal</a></li><li><a href="/es/kontakt.html">Contacto</a></li><li><a href="/es/datenschutz.html">Privacidad</a></li><li><a href="/es/nutzungsbedingungen.html">Condiciones de uso</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Nürburg Guide UG (haftungsbeschränkt). Todos los derechos reservados.</p></div></footer>
 
-    <script src="../getspeed.js?v=20260822-15"></script>
+    <script src="/assets/consent/consent.js?v=20261215-06"></script>
+
+    <script src="../getspeed.js?v=20261215-05"></script>
 <script defer src="/site-theme.js?v=flow-22"></script><script defer src="/getspeed-motion.js?v=postlaunch-01"></script></body>
 </html>

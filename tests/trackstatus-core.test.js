@@ -24,7 +24,14 @@
     assert(c.project(refresh,25000).sectors[0].remaining === 25, 'Refresh replaces end time');
     assert(c.project(c.snapshot({...base, track_red:{state:'pending'}},0),0).status === 'green', 'Pending red ignored');
     assert(c.project(c.snapshot({...base,sectors:[yellow(2,50)],track_red:red},0),45000).status === 'yellow', 'Yellow survives RED expiry');
-    assert(c.format(65) === '01:05' && c.format(3600) === '60:00', 'Countdown formatting');
+    assert(c.format(65) === '01:05' && c.format(3599) === '59:59' && c.format(3725) === '1:02:05', 'Clock formatting as in the app');
+    assert(both.red.elapsed === null, 'No activated_at: no invented duration');
+    const since = c.snapshot({...base, track_red:{...red, activated_at:'2026-09-09T11:58:00Z'}}, 0);
+    assert(c.project(since, 0).red.elapsed === 120 && c.project(since, 5000).red.elapsed === 125, 'RED counts up from activated_at');
+    assert(c.project(c.snapshot({...base, track_red:{...red, activated_at:'not a time'}}, 0), 0).red.elapsed === null, 'Invalid activated_at is ignored, status still red');
+    assert(c.project(c.snapshot({...base, track_red:{...red, activated_at:'2026-09-09T12:05:00Z'}}, 0), 0).red.elapsed === 0, 'Future activated_at never counts negative');
+    const green = c.project(c.snapshot(base, 0), 0);
+    assert(c.color(1, green, true, true) === '#64D2FF' && c.color(1, both, true, true) === '#E50000' && c.color(24, both, true, true) === '#FCE91C', 'Outside hours only recolours green, as in the app');
     for (const invalid of [{}, {...base,server_time:'2026-09-09T12:00:00'}, {...base,sectors:[yellow(1,30,{expires_at:null})]}]) {
         let threw = false; try { c.snapshot(invalid,0); } catch { threw = true; }
         assert(threw, 'Malformed status must fail closed');
