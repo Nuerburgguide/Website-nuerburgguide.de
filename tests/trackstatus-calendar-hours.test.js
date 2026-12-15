@@ -45,6 +45,9 @@ globalThis.runCalendarHoursTests = async function(source, calendarSource) {
   data={...data,days:[{date:'2026-09-10',periods:[]}],known:false};events.visibilitychange();await flush();check(words[0],'','calendar unknown');
   data={...data,known:true,status:'UNKNOWN'};events.visibilitychange();await flush();check(words[0],'','UNKNOWN status');
   data={...data,status:'OUTSIDE_SESSION',fresh:false};events.visibilitychange();await flush();check(words[0],'','stale calendar');
+  data={...data,fresh:true};events.visibilitychange();await flush();check(words[2],'','closed again');
+  events.visibilitychange();check(words[2],'','tab return keeps the valid calendar while refreshing (no green flash)');
+  await flush();
   fail=true;events.visibilitychange();await flush();check(words[0],'','fetch error');
   events.pagehide();check(words[0],'','cleanup');
  }

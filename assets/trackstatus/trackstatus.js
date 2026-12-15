@@ -71,7 +71,9 @@
         element('empty').hidden = visible.length > 0;
         write(element('empty'), available ? labels.empty : labels.unknown);
         for (const item of lines) {
-            const color = core.color(item.id, view, available, element('badge').dataset.hours === 'outside');
+            const hours = element('badge').dataset.hours;
+            // Opening hours not known yet: neutral instead of an unconfirmed green.
+            const color = hours === 'pending' && core.color(item.id, view, available) === '#0DBF12' ? '#858B93' : core.color(item.id, view, available, hours === 'outside');
             if (item.color !== color) { item.color = color; item.paint(color); }
         }
     }
@@ -223,6 +225,8 @@
             new MutationObserver(() => fit()).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
         }
     });
+    // Repaint the track as soon as calendar-hours changes the opening-hours state.
+    if (typeof MutationObserver === 'function') new MutationObserver(render).observe(element('badge'), {attributes: true, attributeFilter: ['data-hours']});
     render();
     start();
 })();

@@ -1803,14 +1803,28 @@ p {
 }
 
 .getspeed-external-note {
-    margin-top: 18px;
-    padding: 16px 18px;
-    color: #cfcfcf;
-    background: rgba(255, 255, 255, 0.05);
-    border-left: 4px solid var(--getspeed-red);
-    border-radius: var(--radius-small);
-    font-size: 0.94rem;
-    line-height: 1.65;
+    margin-top: 28px;
+    padding-top: 18px;
+    color: #b8b8b8;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.getspeed-external-note p {
+    margin: 0;
+}
+
+.getspeed-external-note .getspeed-external-links {
+    margin-top: 6px;
+    font-size: 0.84rem;
+    color: #9a9a9a;
+}
+
+.getspeed-external-note a {
+    color: #d6d6d6;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 

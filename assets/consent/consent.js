@@ -21,7 +21,7 @@
             text: {
                 de: {
                     title: 'Cookies auf dieser Seite',
-                    short: 'Das Buchungssystem von RaceTicket lädt für den Anbieter GetSpeed Dienste zu Analyse- und Marketingzwecken (Google Tag Manager, Google Analytics, Google Ads, Cookiebot) und setzt dabei Cookies; Daten können in die USA gelangen. Wir laden es nur mit deiner Zustimmung. Ohne Zustimmung kannst du direkt auf der Buchungsseite von RaceTicket buchen.',
+                    short: 'Für deine Race-Taxi-Buchung nutzen wir das Buchungssystem von RaceTicket. Der Anbieter GetSpeed verwendet dabei Cookies und Dienste zur Analyse und zum Marketing, darunter Google Tag Manager, Google Analytics, Google Ads und Cookiebot.\n\nBei der Nutzung dieser Dienste können personenbezogene Daten auch in den USA verarbeitet werden.\n\nDas eingebettete Buchungssystem wird nur mit deiner Zustimmung geladen. Alternativ kannst du direkt bei RaceTicket buchen.',
                     necessary: 'Nur notwendige', accept: 'Alle akzeptieren', settings: 'Weitere Informationen / Einstellungen', save: 'Auswahl speichern',
                     needTitle: 'Notwendig', needText: 'Speichert deine Auswahl auf diesem Gerät (localStorage, kein Cookie). Immer aktiv.',
                     optTitle: 'Buchungssystem mit Messung (RaceTicket / GetSpeed)',
@@ -31,7 +31,7 @@
                 },
                 en: {
                     title: 'Cookies on this page',
-                    short: 'RaceTicket’s booking system loads analytics and marketing services for the ride provider GetSpeed (Google Tag Manager, Google Analytics, Google Ads, Cookiebot) and sets cookies; data may be transferred to the USA. We only load it with your consent. Without consent, you can book directly on RaceTicket’s booking page.',
+                    short: 'For your race-taxi booking we use RaceTicket’s booking system. The provider GetSpeed uses cookies and analytics and marketing services, including Google Tag Manager, Google Analytics, Google Ads and Cookiebot.\n\nWhen these services are used, personal data may also be processed in the USA.\n\nThe embedded booking system only loads with your consent. Alternatively, you can book directly with RaceTicket.',
                     necessary: 'Necessary only', accept: 'Accept all', settings: 'More information / settings', save: 'Save selection',
                     needTitle: 'Necessary', needText: 'Stores your choice on this device (localStorage, no cookie). Always active.',
                     optTitle: 'Booking system with measurement (RaceTicket / GetSpeed)',
@@ -41,7 +41,7 @@
                 },
                 es: {
                     title: 'Cookies en esta página',
-                    short: 'El sistema de reservas de RaceTicket carga, para el proveedor GetSpeed, servicios de análisis y marketing (Google Tag Manager, Google Analytics, Google Ads, Cookiebot) y crea cookies; los datos pueden llegar a EE. UU. Solo lo cargamos con tu consentimiento. Sin consentimiento, puedes reservar directamente en la página de reservas de RaceTicket.',
+                    short: 'Para tu reserva de Race Taxi usamos el sistema de reservas de RaceTicket. El proveedor GetSpeed utiliza cookies y servicios de análisis y marketing, entre ellos Google Tag Manager, Google Analytics, Google Ads y Cookiebot.\n\nAl usar estos servicios, los datos personales también pueden tratarse en EE. UU.\n\nEl sistema de reservas integrado solo se carga con tu consentimiento. También puedes reservar directamente en RaceTicket.',
                     necessary: 'Solo necesarias', accept: 'Aceptar todas', settings: 'Más información / ajustes', save: 'Guardar selección',
                     needTitle: 'Necesarias', needText: 'Guarda tu elección en este dispositivo (localStorage, sin cookie). Siempre activas.',
                     optTitle: 'Sistema de reservas con medición (RaceTicket / GetSpeed)',

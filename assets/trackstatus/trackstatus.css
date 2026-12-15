@@ -16,6 +16,7 @@
 /* Status row as in the app: neutral surface, colour only in the dot. */
 .track-badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; max-width: 100%; font-size: var(--type-body-small); line-height: 1.6; border-radius: 12px; font-weight: 700; color: var(--color-text); background: #fff; border: 1px solid var(--color-border); }
 .track-badge[data-hours=outside] .track-dot.green { background: #64D2FF; }
+.track-badge[data-hours=pending] .track-dot.green { background: #858b93; }
 .track-connection { margin-top: var(--space-title-copy); }
 .track-connection:empty { display: none; }
 .track-red { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 20px; padding: 14px 16px; color: #fff; background: #E50000; border-radius: 12px; }

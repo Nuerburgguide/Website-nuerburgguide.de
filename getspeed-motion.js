@@ -33,7 +33,8 @@
   index=(index+1+Math.floor(Math.random()*(clips.length-1)))%clips.length;
   loadClip();
  });
- new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;play();},{rootMargin:'150px'}).observe(video.closest('section'));
+ // Use the newest record: one callback can hold both an enter and a leave.
+ new IntersectionObserver(entries=>{visible=entries[entries.length-1].isIntersecting;play();},{rootMargin:'150px'}).observe(video.closest('section'));
  reduced.addEventListener('change',()=>{if(reduced.matches)video.classList.remove('is-playing');play();});
  document.addEventListener('visibilitychange',play);
 })();

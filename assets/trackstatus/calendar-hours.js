@@ -13,7 +13,8 @@
     }[document.documentElement.lang] || {outside: 'Outside opening hours', closed: 'Closed today'};
     const day = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit'});
     const time = new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
-    let calendar = null, request = null, refreshTimer = null, tick = null, generation = 0;
+    // settled: the first calendar request has finished (data or failure). Until then a green status is shown neutral.
+    let calendar = null, request = null, refreshTimer = null, tick = null, generation = 0, settled = false;
     function render() {
         const now = performance.now();
         let text = '';
@@ -27,8 +28,10 @@
                 if (!periods.some(p => p.start <= currentTime && currentTime < p.end)) statusText = words.outside;
             } else if (calendar.closedDates.includes(today)) statusText = words.closed;
         }
+        const pending = badge.dataset.status === 'green' && !settled;
+        if (pending) statusText = page.dataset.connectionLoading || statusText;
         if (badge.dataset.status === 'green' && label.textContent !== statusText) label.textContent = statusText;
-        const hoursState = badge.dataset.status === 'green' && statusText !== page.dataset.green ? 'outside' : '';
+        const hoursState = pending ? 'pending' : badge.dataset.status === 'green' && statusText !== page.dataset.green ? 'outside' : '';
         if ((badge.dataset.hours || '') !== hoursState) badge.dataset.hours = hoursState;
         if (hours.textContent !== text) hours.textContent = text;
         hours.hidden = !text;
@@ -51,12 +54,13 @@
         } catch { if (run === generation) calendar = null; }
         finally {
             clearTimeout(timeout);
-            if (run === generation) { request = null; render(); refreshTimer = setTimeout(refresh, 20 * 60 * 1000); }
+            if (run === generation) { request = null; settled = true; render(); refreshTimer = setTimeout(refresh, 20 * 60 * 1000); }
         }
     }
     function stop() {
         generation++; request?.abort(); request = null;
-        clearTimeout(refreshTimer); clearInterval(tick); calendar = null; render();
+        // Keep the last calendar: render() honours its validUntil, so a tab switch does not flash green.
+        clearTimeout(refreshTimer); clearInterval(tick); render();
     }
     function start() { stop(); if (!document.hidden) { tick = setInterval(render, 1000); refresh(); } }
     window.TrackCalendarHours = Object.freeze({render});

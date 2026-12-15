@@ -4,7 +4,7 @@
 .ng-consent-dialog h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 900; line-height: 1.25; letter-spacing: -.01em; }
 .ng-consent-dialog h2:focus { outline: none; }
 .ng-consent-dialog p { margin: 0; }
-.ng-consent-text { color: var(--color-text-soft, #333a43); }
+.ng-consent-text { color: var(--color-text-soft, #333a43); white-space: pre-line; }
 .ng-consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
 .ng-consent-actions .ng-consent-button:last-child { grid-column: 1 / -1; }
 /* All choices look the same: no option is visually preferred. */
