@@ -12,7 +12,8 @@
  const MAX_ATTEMPTS=6;
  let index=Math.floor(Math.random()*clips.length),visible=false,attempts=0,retryTimer=0,stallTimer=0,clipErrors=0,button=null;
  const allowed=()=>visible&&!reduced.matches&&!document.hidden;
- video.muted=true;video.defaultMuted=true;
+ // autoplay: the browser starts each loaded clip itself as soon as its policy allows (src is set only when allowed()).
+ video.muted=true;video.defaultMuted=true;video.autoplay=true;video.playsInline=true;
  function play(){
   clearTimeout(retryTimer);
   if(!allowed()){if(!video.paused)video.pause();return;}
@@ -48,6 +49,8 @@
  }
  video.addEventListener('canplay',play);
  video.addEventListener('playing',()=>{
+  if(!allowed()){video.pause();return;}
+  for(const type of unlockEvents)document.removeEventListener(type,unlock);
   attempts=0;clipErrors=0;clearTimeout(stallTimer);
   video.classList.add('is-playing');
   if(button){button.remove();button=null;}
@@ -70,6 +73,8 @@
  document.addEventListener('visibilitychange',()=>{attempts=0;play();});
  // Fresh chances: when the page has finished loading, and on the first user gesture (which always permits play).
  window.addEventListener('load',()=>{attempts=0;play();},{once:true});
- const unlock=()=>{if(allowed()&&video.paused&&video.readyState>=3)video.play().catch(()=>{});};
- for(const type of ['pointerdown','keydown','touchend'])document.addEventListener(type,unlock,{once:true,passive:true});
+ // Kept until playback runs: a touchend that ends a scroll grants no permission and must not use the listener up.
+ const unlockEvents=['pointerdown','pointerup','touchend','click','keydown'];
+ const unlock=()=>{if(allowed()&&video.paused&&video.getAttribute('src'))video.play().catch(()=>{});};
+ for(const type of unlockEvents)document.addEventListener(type,unlock,{passive:true});
 })();

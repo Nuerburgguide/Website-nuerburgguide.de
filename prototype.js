@@ -6,6 +6,8 @@
  const frame=preview?.querySelector('.app-preview-frame');
  const image=frame?.querySelector('img');
  const download=document.querySelector('.download-scroll');
+ const partners=document.querySelector('.partners-section');
+ const headerBox=document.querySelector('.site-header');
  const card=download?.querySelector('.download-cta');
  const transition=document.querySelector('.logo-transition');
  const taxi=document.querySelector('.getspeed-home-section');
@@ -20,7 +22,8 @@
   headerTheme=theme;
   document.body.classList.toggle('header-orange',theme==='orange');
   document.body.classList.toggle('header-dark',theme==='dark');
-  document.body.classList.toggle('dark-scene',theme!=='light');
+  // Only orange darkens the scene: the dark (partners) header must not cover the countdown above.
+  document.body.classList.toggle('dark-scene',theme==='orange');
   headerLogo.src=theme==='orange'?whiteLogo:orangeLogo;
  }
  const smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
@@ -47,8 +50,10 @@
    lenis?.resize();
    dirty=true;
  }
+ // Dark once the header's bottom edge reaches the black partners section; reverses on the way up.
+ const onPartners=()=>!!partners&&partners.getBoundingClientRect().top<=(headerBox?.getBoundingClientRect().bottom??92);
  function update(){
-   if(motion.matches){const features=document.querySelector('.features-section');setHeader(features?.getBoundingClientRect().top<=92?'orange':download?.getBoundingClientRect().top<=92?'dark':'light');return;}
+   if(motion.matches){const features=document.querySelector('.features-section');setHeader(features?.getBoundingClientRect().top<=92?'orange':onPartners()?'dark':'light');return;}
    if(preview&&image){
     const raw=clamp(-preview.getBoundingClientRect().top/previewDistance);
     const progress=smooth((raw-.04)/.92);
@@ -73,7 +78,7 @@
     const span=Math.max(1,transition.offsetHeight-innerHeight);
     const raw=-rect.top/span;
     const active=raw>0&&raw<1;
-    setHeader(raw>=.9?'orange':document.body.classList.contains('download-settled')?'dark':'light');
+    setHeader(raw>=.9?'orange':onPartners()?'dark':'light');
     flight.style.visibility=active?'visible':'hidden';
     headerLogo.style.visibility=active&&raw<.9?'hidden':'';
     if(active){

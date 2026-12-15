@@ -14,7 +14,7 @@ const assert = require('node:assert/strict');
    play(){plays++;if(refuse>0){refuse--;return Promise.reject(Object.assign(new Error('x'),{name:'NotAllowedError'}));}this.paused=false;return Promise.resolve();},
    pause(){pauses++;this.paused=true;},addEventListener(k,v){events[k]=v;}};
   const button={remove(){after=null;},setAttribute(){},addEventListener(){}};
-  const window={addEventListener(){}};const document={hidden:false,documentElement:{lang:'de'},querySelector(){return video;},addEventListener(k,v){docEvents[k]=v;},createElement(){return button;}};
+  const window={addEventListener(){}};const document={hidden:false,documentElement:{lang:'de'},querySelector(){return video;},addEventListener(k,v){docEvents[k]=v;},removeEventListener(k){delete docEvents[k];},createElement(){return button;}};
   const flush=()=>new Promise(r=>setImmediate(r));
   vm.runInNewContext(code,{document,Math:Object.assign(Object.create(Math),{random:()=>seed}),matchMedia:q=>q.includes('reduced-motion')?preference:{matches:mobile},window,IntersectionObserver:class{constructor(fn){observer=fn;}observe(){}},setTimeout:(f,ms)=>timers.push(f),clearTimeout(){}});
   assert.equal(loads,0,'No download before intersection');
@@ -35,6 +35,10 @@ const assert = require('node:assert/strict');
   video.pause();refuse=99;observer([{isIntersecting:true}]);
   for(let i=0;i<10;i++){await flush();if(timers.length)timers.pop()();}
   await flush();assert(after===button,'Manual play button after repeated refusal');assert(plays<20,'No endless retries');
+  // A refused gesture (e.g. touchend after a scroll) must not use up the unlock; a later tap starts playback.
+  docEvents.touchend();await flush();assert(video.paused&&docEvents.click,'Unlock survives a refused gesture');
+  refuse=0;docEvents.click();assert(!video.paused,'Tap starts playback');
+  events.playing();assert(!docEvents.click&&after===null,'Unlock listeners and button removed once playing');
   const previous=video.src;events.ended();assert.notEqual(video.src,previous);assert.equal(loads,2,'Only next selected clip loads');
   preference.matches=true;preference.change();const count=plays;video.readyState=4;events.canplay();assert.equal(plays,count);
  }

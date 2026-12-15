@@ -61,7 +61,7 @@
    state; the device is fitted below it. The pin fills the large viewport (Safari toolbar collapsed while scrolling), so no
    empty band opens under it; hero3d.js keeps the device inside the area that stays visible when the toolbar shows. */
 @media (max-aspect-ratio: 1/1), (max-width: 759px) and (min-height: 501px) {
-  .hero3d { height: calc((100lvh - var(--header-height, 72px)) + var(--scroll-len, 4.45) * 100svh); }
+  .hero3d { height: calc((100lvh - var(--header-height, 72px)) + var(--scroll-len, 4.75) * 100svh); }
   .hero3d-pin { height: calc(100lvh - var(--header-height, 72px)); }
   .hero3d-intro { display: block; inset: auto; top: clamp(14px, 3vh, 44px); left: 20px; right: 20px; padding: 0; text-align: left; }
   .hero3d-intro h1 { font-size: clamp(27px, 7.4vw, 54px); }
@@ -115,3 +115,9 @@
 /* Season countdown directly after the hero: no pull-up into the hero, soft hand-off from the hero's floor tone. */
 .design-prototype .hero3d ~ .season-countdown { --countdown-pull: 0px; padding-top: clamp(48px, 7vw, 104px); }
 .design-prototype .hero3d:not(.is-static) ~ .season-countdown { background: linear-gradient(#e9ebee, #fff clamp(48px, 7vw, 104px)); }
+
+/* Snap point at the download state (placed by hero3d.js). Touch only: Lenis drives desktop wheels. Proximity, so it only
+   catches scrolls that end near it or fling across it; it never locks the page. */
+@media (pointer: coarse) { html:has(.hero3d.is-ready) { scroll-snap-type: y proximity; } }
+.hero3d-snap { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none;
+               scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: var(--header-height, 72px); }

@@ -13,7 +13,7 @@ const C = {
   // Scroll timeline in viewport heights, in order. Dwell = device and text hold still while the visitor keeps scrolling.
   timeline: { dwellSplash: 0.45, toTrack: 1.7, dwellTrack: 0.9, toDownload: 1.7, dwellDownload: 0.9 },
   // Stacked layout (phones and portrait tablets): shorter screens, so shorter distances.
-  timelineStacked: { dwellSplash: 0.35, toTrack: 1.3, dwellTrack: 0.7, toDownload: 1.4, dwellDownload: 0.7 },
+  timelineStacked: { dwellSplash: 0.35, toTrack: 1.3, dwellTrack: 0.7, toDownload: 1.4, dwellDownload: 1.0 },
   introFadeEnd: 0.6,          // share of toTrack over which intro copy + stats fade (the rotation runs over all of it)
   trackTextIn: 0.72,          // share of toTrack after which the Track Status copy fades in
   smoothing: 0.14,            // 0..1 per frame; lower = softer follow of the scroll position (1 = no smoothing)
@@ -222,6 +222,7 @@ export async function initHero(section) {
     if (pin.clientWidth === W && pin.clientHeight === H && STACKED.matches === stacked) return; // e.g. Safari toolbar show/hide
     W = pin.clientWidth; H = pin.clientHeight; stacked = STACKED.matches;
     layoutPhases();
+    snap.style.top = `${range() * (b.dwellDownload[0] + b.dwellDownload[1]) / 2}px`;
     if (stacked) {
       // Splash and Track Status share one pose (below the taller copy), so the device keeps its size and place while it
       // turns; only the move into the download state may rescale.
@@ -273,6 +274,11 @@ export async function initHero(section) {
     section.classList.toggle("is-final", p >= b.dwellDownload[0] - 0.002);
     renderer.render(scene, camera);
   }
+
+  // Touch devices: a native snap point in the middle of the download dwell (hero3d.css), so quick flicks stop there
+  // once; the next swipe scrolls on normally.
+  const snap = document.createElement("div");
+  snap.className = "hero3d-snap"; snap.setAttribute("aria-hidden", "true"); section.append(snap);
 
   // Scroll -> eased progress. Render on demand; stop when settled or off screen.
   let cur = -1, raf = 0, visible = true;
