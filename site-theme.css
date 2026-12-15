@@ -150,3 +150,6 @@
 }
 @media(min-width:761px) and (max-width:860px){.site-redesign .main-nav a{padding-inline:8px}}
 
+
+/* Shown only if the browser refuses muted autoplay (getspeed-motion.js). */
+.getspeed-video-play{position:absolute;left:20px;bottom:20px;z-index:3;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:15px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.getspeed-video-play:focus-visible{outline:3px solid #ed2000;outline-offset:2px}@media(prefers-reduced-motion:reduce){.getspeed-video-play{display:none}}
