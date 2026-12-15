@@ -64,7 +64,7 @@
 .site-redesign .track-panel h2{font-size:22px}
 .site-redesign .footer-legal{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
 .site-redesign .footer-social h3,.site-redesign .footer-links h3,.site-redesign .footer-brand h3{font-size:18px}
-@media(max-width:760px){.site-redesign .getspeed-hero{min-height:min(178vw,850px)}.site-redesign .getspeed-background-video{object-fit:contain;background:#161616}.site-redesign .footer-legal{grid-template-columns:1fr;gap:24px}}
+@media(max-width:760px){.site-redesign .getspeed-hero{min-height:min(178vw,850px)}.site-redesign .getspeed-background-video{object-fit:cover}.site-redesign .footer-legal{grid-template-columns:1fr;gap:24px}}
 @media(prefers-reduced-motion:reduce){.site-redesign .getspeed-background-video{display:none}.site-redesign .getspeed-vehicle-image,.site-redesign .getspeed-booking-card{transform:none}.site-redesign .site-header{transition:none}}
 
 /* GetSpeed: immersive video and a continuous charcoal page. */

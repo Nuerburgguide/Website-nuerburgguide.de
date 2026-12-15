@@ -319,7 +319,7 @@ body.design-prototype{overflow-x:clip}
 @media(max-width:760px){
  .design-prototype .hero-copy>h1{font-size:clamp(32px,8.8vw,42px);letter-spacing:-.02em;word-spacing:.035em}
  .design-prototype .getspeed-home-section{min-height:760px;min-height:min(178vw,850px)}
- .design-prototype .getspeed-background-video{object-fit:contain;background:#161616}
+ .design-prototype .getspeed-background-video{object-fit:cover}
  .design-prototype .getspeed-home-section::before{background:linear-gradient(#16161670,#161616b3)}
  .design-prototype.motion-ready .logo-transition{height:155vh}
  .design-prototype.motion-ready .preview-pin{padding-top:145px;padding-bottom:25px}
