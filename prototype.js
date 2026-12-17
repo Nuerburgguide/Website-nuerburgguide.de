@@ -136,3 +136,22 @@
 })();
 
 // Language switcher: /site-theme.js. GetSpeed background video: /getspeed-motion.js.
+
+// Feature cards: the spotlight follows the mouse inside each card (CSS draws it; fine pointers only).
+(()=>{
+ const grid=document.querySelector('.fx-grid');
+ if(!grid||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ let frame=0,last;
+ grid.addEventListener('pointermove',event=>{
+  last=event;
+  if(frame)return;
+  frame=requestAnimationFrame(()=>{
+   frame=0;
+   const card=last.target.closest('.fx-card');
+   if(!card)return;
+   const box=card.getBoundingClientRect();
+   card.style.setProperty('--mx',`${last.clientX-box.left}px`);
+   card.style.setProperty('--my',`${last.clientY-box.top}px`);
+  });
+ },{passive:true});
+})();
