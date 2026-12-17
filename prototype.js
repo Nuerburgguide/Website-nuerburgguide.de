@@ -137,21 +137,45 @@
 
 // Language switcher: /site-theme.js. GetSpeed background video: /getspeed-motion.js.
 
-// Feature cards: the spotlight follows the mouse inside each card (CSS draws it; fine pointers only).
+// Feature cards: a liquid-glass lens follows the mouse with a little elastic lag (fine pointers only).
+// The lens shows the section backdrop magnified (CSS); here we only feed it geometry. The rAF loop runs
+// only until the lens has settled, so nothing renders while the mouse rests.
 (()=>{
- const grid=document.querySelector('.fx-grid');
- if(!grid||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- let frame=0,last;
+ const grid=document.querySelector('.fx-grid'),section=grid?.closest('.features-section');
+ if(!grid||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ grid.querySelectorAll('.fx-card').forEach(card=>card.insertAdjacentHTML('afterbegin','<span class="fx-lens" aria-hidden="true"><span></span></span>'));
+ let card=null,tx=0,ty=0,x=0,y=0,frame=0;
+ const step=()=>{
+  frame=0;
+  if(!card)return;
+  const dx=tx-x,dy=ty-y;
+  x+=dx*.2;y+=dy*.2;
+  card.style.setProperty('--mx',`${x}px`);
+  card.style.setProperty('--my',`${y}px`);
+  // Slight swell while moving reads as an elastic gel.
+  card.style.setProperty('--lens-scale',1+Math.min(Math.hypot(dx,dy)/400,.12));
+  if(Math.abs(dx)+Math.abs(dy)>.3)frame=requestAnimationFrame(step);
+ };
+ const enter=next=>{
+  card?.classList.remove('is-lit');
+  card=next;x=tx;y=ty;
+  // Backdrop box = section::before (inset 120px 0 40px); the lens copy must line up with it.
+  const s=section.getBoundingClientRect(),c=card.getBoundingClientRect();
+  card.style.setProperty('--bw',`${s.width}px`);
+  card.style.setProperty('--bh',`${s.height-160}px`);
+  card.style.setProperty('--cx',`${c.left-s.left}px`);
+  card.style.setProperty('--cy',`${c.top-s.top-120}px`);
+  card.classList.add('is-lit');
+ };
  grid.addEventListener('pointermove',event=>{
-  last=event;
-  if(frame)return;
-  frame=requestAnimationFrame(()=>{
-   frame=0;
-   const card=last.target.closest('.fx-card');
-   if(!card)return;
-   const box=card.getBoundingClientRect();
-   card.style.setProperty('--mx',`${last.clientX-box.left}px`);
-   card.style.setProperty('--my',`${last.clientY-box.top}px`);
-  });
+  const next=event.target.closest('.fx-card');
+  if(!next)return;
+  const box=next.getBoundingClientRect();
+  tx=event.clientX-box.left;ty=event.clientY-box.top;
+  if(next!==card)enter(next);
+  if(!frame)frame=requestAnimationFrame(step);
+ },{passive:true});
+ grid.addEventListener('pointerout',event=>{
+  if(card&&!card.contains(event.relatedTarget)){card.classList.remove('is-lit');card=null;}
  },{passive:true});
 })();
