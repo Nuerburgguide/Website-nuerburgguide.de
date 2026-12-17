@@ -445,22 +445,20 @@ body.design-prototype{overflow-x:clip}
    glides from one card to the next instead of switching. */
 .design-prototype .features-section{padding-bottom:96px}
 .design-prototype .fx-grid{--gx:-999px;--gy:-999px;--glow:0;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.design-prototype .features-section .fx-card{--ox:0px;--oy:0px;position:relative;z-index:0;display:flex;flex-direction:column;min-width:0;padding:30px;border:1px solid #ffffffb3;border-radius:24px;color:#1b1210;background:linear-gradient(170deg,#fcf5f2,#f5e7e2);box-shadow:inset 0 1px 0 #fff,0 1px 2px #6a0a0014,0 18px 40px -24px #5a0400a6}
+.design-prototype .features-section .fx-card{--ox:0px;--oy:0px;position:relative;z-index:0;display:flex;flex-direction:column;min-width:0;padding:24px 26px;border:1px solid #ffffffb3;border-radius:24px;color:#1b1210;background:linear-gradient(170deg,#fcf5f2,#f5e7e2);box-shadow:inset 0 1px 0 #fff,0 1px 2px #6a0a0014,0 18px 40px -24px #5a0400a6}
 .design-prototype .features-section .fx-card>*{position:relative;z-index:1}
 .design-prototype .features-section .fx-card::before,.design-prototype .features-section .fx-card::after{content:'';position:absolute;pointer-events:none;border-radius:inherit}
 /* Surface light: a broad, soft brightening that follows the pointer. */
 .design-prototype .features-section .fx-card::before{inset:0;z-index:0;background:radial-gradient(440px 320px at calc(var(--gx) - var(--ox)) calc(var(--gy) - var(--oy)),rgb(255 255 255 / calc(var(--glow) * .95)),rgb(255 255 255 / 0) 70%)}
 /* Edge light: the same light catching the rim, only where it is near. */
 .design-prototype .features-section .fx-card::after{inset:-1px;z-index:0;padding:1px;background:radial-gradient(240px circle at calc(var(--gx) - var(--ox) + 1px) calc(var(--gy) - var(--oy) + 1px),rgb(255 255 255 / calc(var(--glow) * .9)),rgb(255 255 255 / 0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.design-prototype .fx-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.design-prototype .fx-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .design-prototype .fx-icon{flex:none;width:22px;height:22px;color:#ed2000;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .design-prototype .features-section .fx-card h3{flex:1;min-width:0;margin:0;color:#1b1210;font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
 .design-prototype .features-section .fx-card p{margin:0;color:#3a2a26;font-size:15px;line-height:1.6}
 .design-prototype .features-section .fx-card p strong{color:#1b1210;font-weight:700}
 .design-prototype .fx-badge{flex:none;align-self:center;padding:4px 9px;border-radius:99px;background:#ed2000;color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;line-height:1.1;text-transform:uppercase}
-.design-prototype .fx-meta{display:flex;align-items:flex-start;gap:10px;margin-top:auto;padding-top:20px;color:#3a2a26;font-size:13.5px;line-height:1.5}
-.design-prototype .fx-meta .fx-badge{margin-top:1px}
-.design-prototype .fx-note-icon{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:#ed2000;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.design-prototype .fx-meta{margin-top:auto;padding-top:12px;color:#3a2a26;font-size:13.5px;line-height:1.5}
 .design-prototype .features-section .fx-link{display:inline-flex;gap:6px;color:#1b1210;font-size:15px;font-weight:800;text-decoration:none}
 .design-prototype .features-section .fx-link span{color:#ed2000}
 .design-prototype .features-section .fx-link:hover{text-decoration:underline;text-decoration-color:#ed2000;text-underline-offset:3px}
@@ -474,6 +472,6 @@ body.design-prototype{overflow-x:clip}
  .design-prototype .fx-icon{width:20px;height:20px}
  .design-prototype .features-section .fx-card h3{font-size:18px}
  .design-prototype .features-section .fx-card p{font-size:14.5px}
- .design-prototype .fx-meta{padding-top:14px}
+ .design-prototype .fx-meta{padding-top:10px}
  .design-prototype .features-section p.fx-langs{margin-top:22px;text-align:left}
 }
