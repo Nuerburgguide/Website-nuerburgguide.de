@@ -440,50 +440,38 @@ body.design-prototype{overflow-x:clip}
 /* Shown only if the browser refuses muted autoplay (getspeed-motion.js). */
 .getspeed-video-play{position:absolute;left:20px;bottom:20px;z-index:3;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:15px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.getspeed-video-play:focus-visible{outline:3px solid #ed2000;outline-offset:2px}@media(prefers-reduced-motion:reduce){.getspeed-video-play{display:none}}
 
-/* Feature cards: light liquid glass on the brand red. Layers per card: ::before = glass body (blur, tint, rims),
-   ::after = lens that follows the mouse (refracts the backdrop in Chromium via an SVG filter injected by prototype.js). */
-.design-prototype .features-section{--fx-deco:url(/assets/features/nordschleife-outline.svg) 50% 55%/min(1180px,120%) auto no-repeat,radial-gradient(38% 30% at 20% 34%,#ff8a5c80,#ff8a5c00 70%),radial-gradient(34% 32% at 80% 72%,#ffb08a68,#ffb08a00 70%),radial-gradient(30% 26% at 60% 20%,#ff6a3a50,#ff6a3a00 70%);position:relative;padding-bottom:96px}
-.design-prototype .features-section::before{content:'';position:absolute;inset:120px 0 40px;pointer-events:none;background:var(--fx-deco)}
-.design-prototype .features-section .container{position:relative}
-.design-prototype .fx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.design-prototype .features-section .fx-card{--mx:0px;--my:0px;--cx:0px;--cy:0px;--bw:0px;--bh:0px;--lens-scale:1;position:relative;z-index:0;display:flex;flex-direction:column;min-width:0;padding:30px;border-radius:26px;overflow:hidden;color:#1b1210;box-shadow:0 22px 44px -26px #5a0400a6,0 2px 8px #5a04001f}
-.design-prototype .features-section .fx-card>:not(.fx-lens){position:relative;z-index:1}
-.design-prototype .features-section .fx-card::before{content:'';position:absolute;inset:0;z-index:-2;border-radius:inherit;pointer-events:none;
- background:linear-gradient(140deg,#ffffff8c 0%,#ffffff33 30%,#ffffff1f 58%,#ffffff47 100%),#ffffff38;
- -webkit-backdrop-filter:blur(12px) brightness(1.06);backdrop-filter:blur(12px) brightness(1.06);
- box-shadow:inset 0 1px 0 #ffffffe6,inset 0 -1px 0 #ffffff59,inset 1.5px 1.5px 1px -1px #ffffffd9,inset -1.5px -1.5px 1px -1px #ffffff80,inset 0 0 0 1px #ffffff40,inset 0 0 26px #ffffff2e,inset 0 -18px 28px -22px #7a080038}
-/* Lens: a pixel-aligned, magnified and sharper copy of the section backdrop (--fx-deco), so the frosted glass seems to bulge
-   under the cursor. Works the same in Safari, Chrome and Firefox; no SVG filters. Geometry vars are set by prototype.js. */
-.design-prototype .fx-lens{position:absolute;left:0;top:0;z-index:-1;width:200px;height:200px;border-radius:50%;overflow:hidden;pointer-events:none;opacity:0;
- transform:translate(calc(var(--mx) - 100px),calc(var(--my) - 100px));scale:.6;transition:opacity .45s ease,scale .5s cubic-bezier(.2,.9,.3,1.3);
- -webkit-mask:radial-gradient(circle,#000 50%,#0000 70%);mask:radial-gradient(circle,#000 50%,#0000 70%)}
-.design-prototype .fx-lens>span{position:absolute;left:0;top:0;width:var(--bw);height:var(--bh);background:var(--fx-deco),#ed2000;
- transform-origin:calc(var(--cx) + var(--mx)) calc(var(--cy) + var(--my));transform:translate(calc(100px - var(--cx) - var(--mx)),calc(100px - var(--cy) - var(--my))) scale(1.22)}
-.design-prototype .fx-lens::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffffffa6,#ffffff00 30%),radial-gradient(circle,#ffffff00 50%,#ffffff6b 61%,#ffffff00 69%),#ffffff61}
-.design-prototype .fx-card.is-lit .fx-lens{opacity:1;scale:var(--lens-scale)}
-@media(prefers-reduced-motion:reduce){.design-prototype .fx-lens{display:none}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.design-prototype .features-section .fx-card::before{background:linear-gradient(140deg,#ffffffd9,#ffffffa6)}}
-.design-prototype .fx-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.design-prototype .fx-icon{flex:none;width:46px;height:46px;padding:11px;border-radius:14px;background:linear-gradient(150deg,#ffffffd9,#ffffff8c);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #ffffff99,0 4px 10px -4px #7a08004d;fill:none;stroke:#c41a00;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Feature cards: light, near-white cards on the brand red. On fine pointers a soft light trails the
+   pointer across the whole grid (prototype.js sets --gx/--gy/--glow on .fx-grid, --ox/--oy per card), so it
+   glides from one card to the next instead of switching. */
+.design-prototype .features-section{padding-bottom:96px}
+.design-prototype .fx-grid{--gx:-999px;--gy:-999px;--glow:0;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.design-prototype .features-section .fx-card{--ox:0px;--oy:0px;position:relative;z-index:0;display:flex;flex-direction:column;min-width:0;padding:30px;border:1px solid #ffffffb3;border-radius:24px;color:#1b1210;background:linear-gradient(170deg,#fcf5f2,#f5e7e2);box-shadow:inset 0 1px 0 #fff,0 1px 2px #6a0a0014,0 18px 40px -24px #5a0400a6}
+.design-prototype .features-section .fx-card>*{position:relative;z-index:1}
+.design-prototype .features-section .fx-card::before,.design-prototype .features-section .fx-card::after{content:'';position:absolute;pointer-events:none;border-radius:inherit}
+/* Surface light: a broad, soft brightening that follows the pointer. */
+.design-prototype .features-section .fx-card::before{inset:0;z-index:0;background:radial-gradient(440px 320px at calc(var(--gx) - var(--ox)) calc(var(--gy) - var(--oy)),rgb(255 255 255 / calc(var(--glow) * .95)),rgb(255 255 255 / 0) 70%)}
+/* Edge light: the same light catching the rim, only where it is near. */
+.design-prototype .features-section .fx-card::after{inset:-1px;z-index:0;padding:1px;background:radial-gradient(240px circle at calc(var(--gx) - var(--ox) + 1px) calc(var(--gy) - var(--oy) + 1px),rgb(255 255 255 / calc(var(--glow) * .9)),rgb(255 255 255 / 0) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.design-prototype .fx-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px;margin-bottom:20px}
+.design-prototype .fx-icon{flex:none;width:28px;height:28px;color:#ed2000;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .design-prototype .features-section .fx-card h3{margin:0 0 10px;color:#1b1210;font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
-.design-prototype .features-section .fx-card p{margin:0;color:#2b1713;font-size:15px;line-height:1.6}
+.design-prototype .features-section .fx-card p{margin:0;color:#3a2a26;font-size:15px;line-height:1.6}
 .design-prototype .features-section .fx-card p strong{color:#1b1210;font-weight:700}
-.design-prototype .fx-badge{flex:none;padding:5px 10px;border-radius:99px;background:#c41a00;color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;line-height:1;text-transform:uppercase;box-shadow:inset 0 1px 0 #ffffff59}
-.design-prototype .fx-meta{display:flex;align-items:flex-start;gap:10px;margin-top:auto;padding-top:20px;color:#2b1713;font-size:13.5px;line-height:1.5}
+.design-prototype .fx-badge{flex:none;padding:4px 9px;border-radius:99px;background:#ed2000;color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em;line-height:1.1;text-transform:uppercase}
+.design-prototype .fx-meta{display:flex;align-items:flex-start;gap:10px;margin-top:auto;padding-top:20px;color:#3a2a26;font-size:13.5px;line-height:1.5}
 .design-prototype .fx-meta .fx-badge{margin-top:1px}
-.design-prototype .fx-note-icon{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:#c41a00;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.design-prototype .fx-note-icon{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:#ed2000;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .design-prototype .features-section .fx-link{display:inline-flex;gap:6px;color:#1b1210;font-size:15px;font-weight:800;text-decoration:none}
-.design-prototype .features-section .fx-link span{color:#c41a00}
-.design-prototype .features-section .fx-link:hover{text-decoration:underline;text-decoration-color:#c41a00;text-underline-offset:3px}
+.design-prototype .features-section .fx-link span{color:#ed2000}
+.design-prototype .features-section .fx-link:hover{text-decoration:underline;text-decoration-color:#ed2000;text-underline-offset:3px}
 .design-prototype .features-section p.fx-langs{margin:30px 0 0;color:#fff;font-size:14px;text-align:center}
 @media(max-width:1024px){.design-prototype .fx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
  .design-prototype .features-section{padding-bottom:64px}
- .design-prototype .features-section{--fx-deco:url(/assets/features/nordschleife-outline.svg) 30% 40%/180% auto no-repeat,radial-gradient(60% 20% at 20% 30%,#ff8a5c80,#ff8a5c00 70%),radial-gradient(60% 20% at 80% 75%,#ffb08a68,#ffb08a00 70%)}
  .design-prototype .fx-grid{grid-template-columns:minmax(0,1fr);gap:12px}
- .design-prototype .features-section .fx-card{padding:20px;border-radius:22px}
- .design-prototype .fx-head{margin-bottom:14px}
- .design-prototype .fx-icon{width:40px;height:40px;padding:9px;border-radius:12px}
+ .design-prototype .features-section .fx-card{padding:20px;border-radius:20px}
+ .design-prototype .fx-head{margin-bottom:12px}
+ .design-prototype .fx-icon{width:26px;height:26px}
  .design-prototype .features-section .fx-card h3{font-size:18px;margin-bottom:6px}
  .design-prototype .features-section .fx-card p{font-size:14.5px}
  .design-prototype .fx-meta{padding-top:14px}
